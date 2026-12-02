@@ -405,6 +405,61 @@
     .stem-row:nth-child(3) div { background: linear-gradient(90deg, var(--lavender), rgba(196, 181, 253, 0.12)); width: 64%; }
     .stem-row:nth-child(4) div { background: linear-gradient(90deg, var(--mint), rgba(95, 227, 176, 0.12)); width: 85%; }
 
+
+    /* Assistant use case */
+    .usecase { margin-top: 0; }
+    .usecase .lead { max-width: 640px; }
+    .flow { display: grid; gap: 16px; margin-top: 24px; counter-reset: step; }
+    @media (min-width: 900px) { .flow { grid-template-columns: repeat(3, 1fr); } }
+    .step { display: flex; flex-direction: column; gap: 12px; }
+    .step-label { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.98rem; }
+    .step-label::before {
+      counter-increment: step;
+      content: counter(step);
+      display: grid; place-items: center;
+      width: 28px; height: 28px; flex: none;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--violet), var(--coral));
+      font-size: 0.85rem; font-weight: 800;
+    }
+    .step-label span { color: var(--muted); font-weight: 400; }
+    .mock {
+      flex: 1;
+      border-radius: 16px;
+      border: 1px solid var(--border-strong);
+      background: #0c0b18;
+      padding: 16px;
+      display: flex; flex-direction: column; gap: 10px;
+      min-height: 190px;
+      font-size: 0.88rem;
+    }
+    .mock-bar { display: flex; align-items: center; gap: 6px; color: var(--dim); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+    .mock-bar i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.15); }
+    .bubble { align-self: flex-end; max-width: 88%; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: rgba(124, 92, 255, 0.28); color: #fff; }
+    .bubble.ai { align-self: flex-start; border-radius: 16px 16px 16px 4px; background: rgba(255,255,255,0.06); color: #e2dcff; }
+    .rcard { display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: center; padding: 10px; border-radius: 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); }
+    .cover { width: 64px; height: 64px; border-radius: 10px; background: radial-gradient(circle at 30% 30%, var(--coral), transparent 60%), linear-gradient(135deg, var(--violet), #241a4d); }
+    .lines i { display: block; height: 9px; border-radius: 5px; background: rgba(255,255,255,0.22); margin-bottom: 7px; }
+    .lines i:nth-child(1) { width: 80%; background: rgba(255,255,255,0.45); }
+    .lines i:nth-child(2) { width: 55%; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { font-size: 0.74rem; font-weight: 600; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border-strong); color: var(--lavender); }
+    .chip.main { background: var(--violet); border-color: var(--violet); color: #fff; }
+    .confirm { margin-top: auto; padding: 14px; border-radius: 12px; background: rgba(124, 92, 255, 0.14); border: 1px solid var(--border-strong); }
+    .confirm b { display: block; margin-bottom: 4px; }
+    .confirm p { font-size: 0.82rem; color: var(--muted); margin-bottom: 10px; }
+    .player { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 12px; background: rgba(255,255,255,0.04); }
+    .player .cover { width: 40px; height: 40px; border-radius: 8px; }
+    .player .lines { flex: 1; }
+    .play-dot { width: 34px; height: 34px; border-radius: 50%; background: #fff; display: grid; place-items: center; color: #08080f; }
+    .play-dot svg { width: 14px; height: 14px; fill: currentColor; }
+    .promises { list-style: none; display: grid; gap: 10px; margin-top: 22px; }
+    @media (min-width: 760px) { .promises { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1100px) { .promises { grid-template-columns: repeat(4, 1fr); } }
+    .promises li { display: flex; gap: 10px; padding: 14px; border-radius: 12px; background: rgba(15, 15, 28, 0.7); border: 1px solid var(--border); color: #e2dcff; font-size: 0.93rem; }
+    .promises svg { flex: none; width: 20px; height: 20px; color: var(--mint); margin-top: 2px; }
+    .hosts { margin-top: 16px; color: var(--dim); font-size: 0.88rem; }
+
     /* Fair-pay band */
     .fair {
       display: grid;
@@ -491,6 +546,7 @@
       </a>
       <nav class="header-nav" aria-label="Main">
         <a class="nav-link" href="#year-in-music">Year in music</a>
+        <a class="nav-link" href="#ask-your-assistant">Ask your assistant</a>
         <a class="nav-link" href="#listen">Listen</a>
         <a class="nav-link" href="#artists">Artists</a>
         <a class="nav-link" href="#coming">Coming</a>
@@ -516,6 +572,7 @@
             <li><strong>No</strong> paid placement</li>
             <li><strong>No</strong> AI filler in your sessions</li>
             <li><strong>Credit</strong> on every remix</li>
+            <li><strong>Ask</strong> your AI assistant to play it</li>
           </ul>
         </div>
 
@@ -546,6 +603,7 @@
       </div>
       <nav class="jump" aria-label="On this page">
         <a href="#year-in-music">Year in music</a>
+        <a href="#ask-your-assistant">Ask your assistant</a>
         <a href="#listen">AI DJ &amp; listening</a>
         <a href="#artists">For artists</a>
         <a href="#create">Stems &amp; remixes</a>
@@ -587,6 +645,53 @@
               <div class="stem-row">Other<div></div></div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Spotlight: ask your assistant -->
+    <section class="block" id="ask-your-assistant" aria-labelledby="ask-title">
+      <div class="container">
+        <div class="spotlight usecase" style="display:block">
+          <span class="badge now">Available now</span>
+          <h2 id="ask-title">Ask your AI assistant. It plays on your Resonate.</h2>
+          <p class="lead">Connect Resonate to the assistant you already use. Ask for music in your own words, pick a release, and it starts on your own Resonate player, once you say yes.</p>
+
+          <div class="flow">
+            <div class="step">
+              <div class="step-label">Ask <span>in your assistant</span></div>
+              <div class="mock" aria-hidden="true">
+                <div class="mock-bar"><i></i><i></i><i></i>&nbsp;Your assistant</div>
+                <div class="bubble">Find something warm for late-night work on Resonate and play it.</div>
+                <div class="bubble ai">Here's a release from the Resonate catalog that fits.</div>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-label">Pick <span>from real releases</span></div>
+              <div class="mock" aria-hidden="true">
+                <div class="mock-bar"><i></i><i></i><i></i>&nbsp;Resonate card</div>
+                <div class="rcard"><div class="cover"></div><div class="lines"><i></i><i></i></div></div>
+                <div class="chips"><span class="chip main">Play on my Resonate</span><span class="chip">Support this artist</span><span class="chip">Open in Resonate</span></div>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-label">Confirm <span>on your player</span></div>
+              <div class="mock" aria-hidden="true">
+                <div class="mock-bar"><i></i><i></i><i></i>&nbsp;Your Resonate</div>
+                <div class="player"><div class="cover"></div><div class="lines"><i></i><i></i></div><div class="play-dot"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></div></div>
+                <div class="confirm"><b>Your assistant wants to play this.</b><p>Nothing plays until you say so.</p><div class="chips"><span class="chip main">Play</span><span class="chip">Not now</span></div></div>
+              </div>
+            </div>
+          </div>
+
+          <ul class="promises">
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>You sign in on Resonate's own consent screen, and see exactly what the assistant may do.</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Nothing plays until you confirm on your own player.</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>It can never buy, pay or move money for you.</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Real releases from real artists, who keep at least 85%.</li>
+          </ul>
+          <p class="hosts">Works with assistants that support MCP connectors, like Claude, ChatGPT, Codex, Cursor, VS Code and Gemini CLI. Manage them in Settings, Connected assistants.</p>
         </div>
       </div>
     </section>
@@ -671,7 +776,7 @@
       <div class="container">
         <div class="block-head">
           <div class="block-icon"><svg class="i" aria-hidden="true"><use href="#i-plug"/></svg></div>
-          <div><h2 id="assist-title">Resonate in your AI assistant</h2><p>Use Resonate from Claude, Codex and other assistants that support MCP. The rules our agents follow are public, and your taste is shared only if you allow it.</p></div>
+          <div><h2 id="assist-title">Resonate in your AI assistant</h2><p>Everything behind the <a href="#ask-your-assistant">ask-and-play flow</a> above. The rules our agents follow are public, and your taste is shared only if you allow it.</p></div>
         </div>
         <div class="grid">
           <article class="card"><div class="card-top"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span><span class="badge now">Available now</span></div><h3>Sign in from your assistant</h3><p>Connect with one consent screen. See and remove connected assistants in Settings.</p></article>
