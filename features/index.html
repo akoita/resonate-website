@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resonate features: what works today and what's next</title>
+  <meta name="description" content="Everything Resonate does today, and what's coming: your year in music, an AI DJ you can talk to, official stems, credited remixes, fan-funded shows, and artists keeping at least 85%.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://resonate.pydes.xyz/features/">
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/resonate-app-icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/brand/icon-192.png">
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+  <meta name="theme-color" content="#08080F">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Resonate">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Your year in music, and everything else Resonate does">
+  <meta property="og:url" content="https://resonate.pydes.xyz/features/">
+  <meta property="og:description" content="Your year in music is here. See what works today and what's next on Resonate: an AI DJ you can talk to, official stems, credited remixes, fan-funded shows. Artists keep at least 85%.">
+  <meta property="og:image" content="https://resonate.pydes.xyz/assets/brand/og-features.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Resonate: your year in music is here. Fair music, from stem to stage.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Your year in music, and everything else Resonate does">
+  <meta name="twitter:description" content="What works today and what's next: an AI DJ you can talk to, official stems, credited remixes, fan-funded shows. Artists keep at least 85%.">
+  <meta name="twitter:image" content="https://resonate.pydes.xyz/assets/brand/og-features.jpg">
+  <meta name="twitter:image:alt" content="Resonate: your year in music is here. Fair music, from stem to stage.">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://resonate.pydes.xyz/features/#webpage",
+  "name": "Resonate features",
+  "url": "https://resonate.pydes.xyz/features/",
+  "description": "What Resonate does today and what's coming.",
+  "inLanguage": "en",
+  "isPartOf": { "@id": "https://resonate.pydes.xyz/#website" },
+  "publisher": { "@id": "https://resonate.pydes.xyz/#organization" }
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #08080f;
+      --card: #0f0f1c;
+      --card-hover: #15152a;
+      --surface: #121222;
+      --text: #ffffff;
+      --muted: #b0a9d4;
+      --dim: #8a83b3;
+      --violet: #7c5cff;
+      --coral: #ff6b4a;
+      --lavender: #c4b5fd;
+      --mint: #5fe3b0;
+      --border: rgba(124, 92, 255, 0.25);
+      --border-strong: rgba(124, 92, 255, 0.55);
+      --font: 'Be Vietnam Pro', system-ui, sans-serif;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+      background: var(--bg);
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(124, 92, 255, 0.16), transparent 65%),
+        linear-gradient(to right, rgba(124, 92, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(124, 92, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 900px, 40px 40px, 40px 40px;
+      background-repeat: no-repeat, repeat, repeat;
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    a { color: var(--lavender); text-decoration: none; }
+    a:hover { color: var(--coral); }
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--coral);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      background: var(--violet);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      z-index: 400;
+    }
+    .skip-link:focus { left: 16px; color: #fff; }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    @media (min-width: 768px) { .container { padding: 0 24px; } }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 300;
+      background: rgba(8, 8, 15, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 68px;
+    }
+    .brand-lockup { display: block; height: 30px; width: auto; }
+    .header-nav { display: flex; align-items: center; gap: 22px; }
+    .header-nav .nav-link {
+      display: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .header-nav .nav-link:hover { color: var(--lavender); }
+    @media (min-width: 860px) { .header-nav .nav-link { display: inline; } }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.02em;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--violet), #5b36f5);
+      color: #fff;
+      box-shadow: 0 0 18px rgba(124, 92, 255, 0.4);
+    }
+    .btn-primary:hover {
+      color: #fff;
+      background: linear-gradient(135deg, var(--coral), #e04b2a);
+      box-shadow: 0 0 22px rgba(255, 107, 74, 0.5);
+      transform: translateY(-1px);
+    }
+    .btn-ghost {
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+    .btn-ghost:hover { color: var(--text); border-color: var(--coral); }
+
+    /* Hero */
+    .hero { padding: 56px 0 40px; }
+    .hero-grid { display: grid; gap: 40px; align-items: center; }
+    @media (min-width: 960px) {
+      .hero { padding: 88px 0 56px; }
+      .hero-grid { grid-template-columns: 1.15fr 0.85fr; gap: 56px; }
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 107, 74, 0.12);
+      border: 1px solid rgba(255, 107, 74, 0.4);
+      color: #ffb4a3;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 13px; }
+    .eq i {
+      display: block;
+      width: 3px;
+      background: var(--coral);
+      animation: eq 1.1s ease-in-out infinite alternate;
+    }
+    .eq i:nth-child(1) { height: 40%; }
+    .eq i:nth-child(2) { height: 100%; animation-delay: 0.2s; background: var(--lavender); }
+    .eq i:nth-child(3) { height: 65%; animation-delay: 0.4s; }
+    .eq i:nth-child(4) { height: 85%; animation-delay: 0.1s; background: var(--violet); }
+    @keyframes eq { from { transform: scaleY(0.3); } to { transform: scaleY(1); } }
+    .eq i { transform-origin: bottom; }
+
+    h1 {
+      font-size: clamp(2.1rem, 6vw, 3.6rem);
+      font-weight: 900;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+    .grad {
+      background: linear-gradient(120deg, #fff 20%, var(--lavender) 60%, var(--coral) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .lead { font-size: 1.12rem; color: var(--muted); max-width: 560px; margin-bottom: 26px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .pillars { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; }
+    .pillars li {
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(15, 15, 28, 0.7);
+    }
+    .pillars strong { color: var(--text); }
+
+    /* Example year-in-music card */
+    .story-stack { position: relative; isolation: isolate; max-width: 320px; margin: 0 auto; width: calc(100% - 48px); }
+    .story {
+      position: relative;
+      aspect-ratio: 9 / 15;
+      border-radius: 26px;
+      padding: 26px 24px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background:
+        radial-gradient(circle at 85% 12%, rgba(255, 107, 74, 0.55), transparent 42%),
+        radial-gradient(circle at 10% 90%, rgba(124, 92, 255, 0.7), transparent 50%),
+        linear-gradient(160deg, #17122e, #0b0a16);
+      box-shadow: 0 30px 80px rgba(124, 92, 255, 0.28);
+      display: flex;
+      flex-direction: column;
+    }
+    .story-back {
+      position: absolute;
+      inset: 18px -18px -18px 18px;
+      border-radius: 26px;
+      background: linear-gradient(160deg, rgba(255, 107, 74, 0.35), rgba(124, 92, 255, 0.25));
+      border: 1px solid var(--border);
+      transform: rotate(5deg);
+      z-index: -1;
+    }
+    .story-progress { display: flex; gap: 5px; margin-bottom: 22px; }
+    .story-progress span { flex: 1; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, 0.22); }
+    .story-progress span.on { background: #fff; }
+    .story-kicker { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--lavender); }
+    .story-big { font-size: 3.3rem; font-weight: 900; line-height: 1; letter-spacing: -0.04em; margin: 10px 0 4px; }
+    .story-sub { color: #e2dcff; font-size: 0.95rem; }
+    .story-wave { display: flex; align-items: center; gap: 4px; height: 90px; margin: auto 0 18px; }
+    .story-wave span {
+      flex: 1;
+      border-radius: 4px;
+      background: linear-gradient(to top, var(--violet), var(--coral));
+      animation: wave 1.6s ease-in-out infinite alternate;
+      transform-origin: center;
+    }
+    @keyframes wave { from { transform: scaleY(0.45); } to { transform: scaleY(1); } }
+    .story-foot { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: #d6d0f5; }
+    .story-foot img { height: 18px; width: auto; }
+    .example-note { text-align: center; font-size: 0.78rem; color: var(--dim); margin-top: 26px; }
+
+    /* Legend */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 22px;
+      align-items: center;
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: rgba(15, 15, 28, 0.75);
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .legend .item { display: inline-flex; align-items: center; gap: 10px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .badge::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+    .badge.now { color: var(--mint); background: rgba(95, 227, 176, 0.1); border: 1px solid rgba(95, 227, 176, 0.4); }
+    .badge.soon { color: #ffb4a3; background: rgba(255, 107, 74, 0.1); border: 1px dashed rgba(255, 107, 74, 0.55); }
+    .badge.soon::before { background: transparent; border: 1.5px solid currentColor; }
+
+    /* Jump links */
+    .jump { display: flex; gap: 8px; overflow-x: auto; padding: 18px 0 4px; scrollbar-width: none; }
+    .jump::-webkit-scrollbar { display: none; }
+    .jump a {
+      flex: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .jump a:hover { color: var(--text); border-color: var(--violet); }
+
+    /* Sections */
+    section.block { padding: 56px 0 8px; }
+    .block-head { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 26px; }
+    .block-icon {
+      flex: none;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(124, 92, 255, 0.3), rgba(255, 107, 74, 0.2));
+      border: 1px solid var(--border-strong);
+    }
+    .block-icon svg { width: 24px; height: 24px; }
+    h2 { font-size: clamp(1.5rem, 3.6vw, 2.1rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+    .block-head p { color: var(--muted); margin-top: 4px; }
+
+    .grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1000px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .grid-single { grid-template-columns: 1fr !important; max-width: 640px; }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 20px;
+      border-radius: var(--radius);
+      background: var(--card);
+      border: 1px solid var(--border);
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+    .card:hover { border-color: var(--border-strong); background: var(--card-hover); transform: translateY(-2px); }
+    .card.is-soon { background: rgba(15, 15, 28, 0.55); border-style: dashed; }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .card-icon { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: rgba(124, 92, 255, 0.16); color: var(--lavender); }
+    .card-icon svg { width: 20px; height: 20px; }
+    .card h3 { font-size: 1.06rem; font-weight: 700; line-height: 1.3; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+
+    svg.i { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Spotlight */
+    .spotlight {
+      display: grid;
+      gap: 28px;
+      padding: 28px 20px;
+      border-radius: 22px;
+      border: 1px solid var(--border-strong);
+      background:
+        radial-gradient(circle at 100% 0%, rgba(255, 107, 74, 0.18), transparent 45%),
+        radial-gradient(circle at 0% 100%, rgba(124, 92, 255, 0.22), transparent 50%),
+        var(--surface);
+    }
+    @media (min-width: 900px) { .spotlight { grid-template-columns: 1fr 1fr; padding: 40px; align-items: center; } }
+    .spotlight h2 { margin: 10px 0 10px; }
+    .spotlight .lead { margin-bottom: 18px; }
+    .ticks { list-style: none; display: grid; gap: 10px; }
+    .ticks li { display: flex; gap: 10px; color: #e2dcff; font-size: 0.98rem; }
+    .ticks svg { flex: none; width: 20px; height: 20px; color: var(--mint); margin-top: 2px; }
+
+    .formats { display: flex; justify-content: center; align-items: flex-end; gap: 14px; }
+    .fmt { border-radius: 12px; border: 1px solid var(--border-strong); display: flex; flex-direction: column; justify-content: flex-end; padding: 10px; font-size: 0.72rem; font-weight: 700; color: #fff; letter-spacing: 0.06em; text-transform: uppercase; }
+    .fmt span { color: var(--lavender); font-weight: 600; text-transform: none; letter-spacing: 0; }
+    .fmt.story9 { width: 96px; height: 170px; background: linear-gradient(170deg, rgba(255, 107, 74, 0.55), rgba(124, 92, 255, 0.55) 60%, #120f26); }
+    .fmt.square { width: 120px; height: 120px; background: linear-gradient(140deg, rgba(124, 92, 255, 0.65), #120f26); }
+    .fmt.wide { width: 150px; height: 84px; background: linear-gradient(120deg, #120f26, rgba(255, 107, 74, 0.5)); }
+    @media (max-width: 420px) {
+      .fmt.story9 { width: 78px; height: 138px; }
+      .fmt.square { width: 92px; height: 92px; }
+      .fmt.wide { width: 112px; height: 63px; }
+    }
+    .stems-demo { margin-top: 18px; display: grid; gap: 6px; }
+    .stem-row { display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: 10px; font-size: 0.76rem; color: var(--muted); }
+    .stem-row div { height: 10px; border-radius: 6px; }
+    .stem-row:nth-child(1) div { background: linear-gradient(90deg, var(--coral), rgba(255, 107, 74, 0.15)); width: 92%; }
+    .stem-row:nth-child(2) div { background: linear-gradient(90deg, var(--violet), rgba(124, 92, 255, 0.15)); width: 78%; }
+    .stem-row:nth-child(3) div { background: linear-gradient(90deg, var(--lavender), rgba(196, 181, 253, 0.12)); width: 64%; }
+    .stem-row:nth-child(4) div { background: linear-gradient(90deg, var(--mint), rgba(95, 227, 176, 0.12)); width: 85%; }
+
+
+    /* Assistant use case */
+    .usecase { margin-top: 0; }
+    .usecase .lead { max-width: 640px; }
+    .bubble { align-self: flex-end; max-width: 88%; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: rgba(124, 92, 255, 0.28); color: #fff; }
+    .bubble.ai { align-self: flex-start; border-radius: 16px 16px 16px 4px; background: rgba(255,255,255,0.06); color: #e2dcff; }
+    .cover { width: 64px; height: 64px; border-radius: 10px; background: radial-gradient(circle at 30% 30%, var(--coral), transparent 60%), linear-gradient(135deg, var(--violet), #241a4d); }
+    .lines i { display: block; height: 9px; border-radius: 5px; background: rgba(255,255,255,0.22); margin-bottom: 7px; }
+    .lines i:nth-child(1) { width: 80%; background: rgba(255,255,255,0.45); }
+    .lines i:nth-child(2) { width: 55%; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { font-size: 0.74rem; font-weight: 600; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border-strong); color: var(--lavender); }
+    .chip.main { background: var(--violet); border-color: var(--violet); color: #fff; }
+    .play-dot { width: 34px; height: 34px; border-radius: 50%; background: #fff; display: grid; place-items: center; color: #08080f; }
+    .play-dot svg { width: 14px; height: 14px; fill: currentColor; }
+    .promises { list-style: none; display: grid; gap: 10px; margin-top: 22px; }
+    @media (min-width: 760px) { .promises { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1100px) { .promises { grid-template-columns: repeat(4, 1fr); } }
+    .promises li { display: flex; gap: 10px; padding: 14px; border-radius: 12px; background: rgba(15, 15, 28, 0.7); border: 1px solid var(--border); color: #e2dcff; font-size: 0.93rem; }
+    .promises svg { flex: none; width: 20px; height: 20px; color: var(--mint); margin-top: 2px; }
+    .hosts { margin-top: 16px; color: var(--dim); font-size: 0.88rem; }
+    .usecase .promises, .usecase .hosts { grid-column: 1 / -1; }
+    .mock-bar { display: flex; align-items: center; gap: 6px; color: var(--dim); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+    .mock-bar i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.15); }
+    .chat { border-radius: 18px; border: 1px solid var(--border-strong); background: #0c0b18; padding: 16px; display: flex; flex-direction: column; gap: 10px; font-size: 0.88rem; }
+    .iplayer { margin-top: 4px; border-radius: 14px; padding: 14px; background: linear-gradient(160deg, rgba(124, 92, 255, 0.22), rgba(255, 107, 74, 0.1)); border: 1px solid var(--border-strong); display: flex; flex-direction: column; gap: 12px; }
+    .iplayer-head { display: grid; grid-template-columns: 56px 1fr 20px; gap: 12px; align-items: center; }
+    .iplayer-head .cover { width: 56px; height: 56px; }
+    .progress { height: 4px; border-radius: 4px; background: rgba(255,255,255,0.15); }
+    .progress span { display: block; height: 100%; width: 42%; border-radius: 4px; background: linear-gradient(90deg, var(--violet), var(--coral)); }
+    .controls { display: flex; align-items: center; justify-content: center; gap: 22px; color: #e2dcff; }
+    .controls > svg { width: 18px; height: 18px; fill: currentColor; }
+    .tracks { list-style: none; display: grid; gap: 6px; }
+    .tracks li { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 8px; }
+    .tracks li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.3); }
+    .tracks li.on { background: rgba(255,255,255,0.07); }
+    .tracks li.on::before { background: var(--coral); }
+    .tracks i { display: block; height: 8px; border-radius: 4px; background: rgba(255,255,255,0.22); flex: 1; max-width: 70%; }
+    .tracks li:nth-child(2) i { max-width: 55%; }
+    .tracks li:nth-child(3) i { max-width: 62%; }
+
+    /* Fair-pay band */
+    .fair {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: 1fr;
+      margin-top: 8px;
+    }
+    @media (min-width: 760px) { .fair { grid-template-columns: repeat(3, 1fr); } }
+    .fair-stat { padding: 20px; border-radius: var(--radius); background: rgba(124, 92, 255, 0.08); border: 1px solid var(--border); }
+    .fair-stat b { display: block; font-size: 2rem; font-weight: 900; letter-spacing: -0.03em; background: linear-gradient(120deg, #fff, var(--coral)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .fair-stat span { color: var(--muted); font-size: 0.95rem; }
+
+    /* Closing CTA */
+    .closing {
+      margin: 72px 0 0;
+      padding: 36px 20px;
+      border-radius: 22px;
+      text-align: center;
+      border: 1px solid var(--border-strong);
+      background: radial-gradient(circle at 50% 0%, rgba(124, 92, 255, 0.28), transparent 70%), var(--surface);
+    }
+    .closing p { color: var(--muted); max-width: 560px; margin: 10px auto 22px; }
+    .closing .hero-actions { justify-content: center; margin: 0; }
+
+    footer {
+      margin-top: 64px;
+      padding: 28px 0 40px;
+      border-top: 1px solid var(--border);
+      color: var(--dim);
+      font-size: 0.88rem;
+    }
+    .footer-row { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; justify-content: space-between; }
+    .footer-row img { height: 26px; width: auto; display: block; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .eq i, .story-wave span { animation: none; }
+      .card, .btn { transition: none; }
+      .card:hover, .btn-primary:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+      <symbol id="i-dj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M21 12h-3"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></symbol>
+      <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+      <symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6"/></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3z"/><circle cx="12" cy="14" r="2"/><path d="M14 14V10"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M5 21v-7M5 10V3M12 21v-9M12 8V3M19 21v-5M19 12V3M2 14h6M9 8h6M16 16h6"/></symbol>
+      <symbol id="i-voice" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+      <symbol id="i-hand" viewBox="0 0 24 24"><path d="M7 11V6a2 2 0 0 1 4 0v4M11 10V4a2 2 0 0 1 4 0v6M15 10V6a2 2 0 0 1 4 0v8a7 7 0 0 1-7 7h-1a7 7 0 0 1-5.5-2.7L3 15a2 2 0 0 1 3-2.6L7 14"/></symbol>
+      <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 0 0-4V5H3z" transform="translate(0 1)"/><path d="M14 6v12" stroke-dasharray="2 2"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+      <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5"/></symbol>
+      <symbol id="i-focus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+      <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></symbol>
+      <symbol id="i-gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21L8 9l4-6 4 6z"/></symbol>
+      <symbol id="i-wand" viewBox="0 0 24 24"><path d="M4 20L16 8M14 4v2M18 6h2M18 10h2M10 4h2"/></symbol>
+      <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
+      <symbol id="i-desktop" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M16 4.5a3.5 3.5 0 0 1 0 7M18 13.5A7 7 0 0 1 22 20"/></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol>
+      <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 4h16l-1 5H5z"/><path d="M5 9v11h14V9M10 20v-6h4v6"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="site-header">
+    <div class="container header-row">
+      <a href="/" aria-label="Resonate home">
+        <img src="../assets/brand/resonate-lockup-on-dark.svg" alt="Resonate" class="brand-lockup" width="117" height="30">
+      </a>
+      <nav class="header-nav" aria-label="Main">
+        <a class="nav-link" href="#year-in-music">Year in music</a>
+        <a class="nav-link" href="#ask-your-assistant">Ask your assistant</a>
+        <a class="nav-link" href="#listen">Listen</a>
+        <a class="nav-link" href="#artists">Artists</a>
+        <a class="nav-link" href="#coming">Coming</a>
+        <a class="btn btn-primary" href="mailto:contact@maya-labs.xyz?subject=Resonate%20invite">Request an invite</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span> New: your year in music</div>
+          <h1><span class="grad">Fair music, from stem to stage.</span><br>Here's everything Resonate does.</h1>
+          <p class="lead">A music app where artists keep at least 85% of every sale, and the AI works for them, not instead of them. Here is what you can use today, and what we're building next.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#year-in-music">See your year in music</a>
+            <a class="btn btn-ghost" href="#coming">What's coming</a>
+          </div>
+          <ul class="pillars" aria-label="What Resonate stands for">
+            <li><strong>85%+</strong> to artists</li>
+            <li><strong>No</strong> paid placement</li>
+            <li><strong>No</strong> AI filler in your sessions</li>
+            <li><strong>Credit</strong> on every remix</li>
+            <li><strong>Play</strong> it inside your AI assistant</li>
+          </ul>
+        </div>
+
+        <div aria-hidden="true">
+          <div class="story-stack">
+            <div class="story-back"></div>
+            <div class="story">
+              <div class="story-progress"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></div>
+              <div class="story-kicker">Your year in music</div>
+              <div class="story-big">14,280</div>
+              <div class="story-sub">minutes with artists you chose,<br>38 of them new to you.</div>
+              <div class="story-wave">
+                <span style="height:40%;animation-delay:.1s"></span><span style="height:70%;animation-delay:.5s"></span><span style="height:55%;animation-delay:.2s"></span><span style="height:95%;animation-delay:.7s"></span><span style="height:60%;animation-delay:.3s"></span><span style="height:80%;animation-delay:.9s"></span><span style="height:45%;animation-delay:.4s"></span><span style="height:100%;animation-delay:.15s"></span><span style="height:65%;animation-delay:.6s"></span><span style="height:85%;animation-delay:.25s"></span><span style="height:50%;animation-delay:.8s"></span><span style="height:75%;animation-delay:.35s"></span>
+              </div>
+              <div class="story-foot"><img src="../assets/brand/resonate-lockup-on-dark.svg" alt="" width="70" height="18"><span>Share as story, square or wide</span></div>
+            </div>
+          </div>
+          <p class="example-note">Example card. Yours is drawn from your own listening.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="legend" role="note">
+        <span class="item"><span class="badge now">Available now</span> You can use it today.</span>
+        <span class="item"><span class="badge soon">Coming</span> We're building it. No date promised.</span>
+        <span class="item">Resonate is invitation-only while we finish it.</span>
+      </div>
+      <nav class="jump" aria-label="On this page">
+        <a href="#year-in-music">Year in music</a>
+        <a href="#ask-your-assistant">Ask your assistant</a>
+        <a href="#listen">AI DJ &amp; listening</a>
+        <a href="#artists">For artists</a>
+        <a href="#create">Stems &amp; remixes</a>
+        <a href="#shows">Live shows</a>
+        <a href="#assistants">In your assistant</a>
+        <a href="#ai-creation">AI creation</a>
+        <a href="#coming">Coming next</a>
+      </nav>
+    </div>
+
+    <!-- Spotlight: year in music -->
+    <section class="block" id="year-in-music" aria-labelledby="yim-title">
+      <div class="container">
+        <div class="spotlight">
+          <div>
+            <span class="badge now">Available now</span>
+            <h2 id="yim-title">Your year in music</h2>
+            <p class="lead">Your listening year as a story you can play, hear and share. And for artists, a recap of who they reached.</p>
+            <ul class="ticks">
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Story cards: listening time, top artists and tracks, discoveries, your sound of the year.</li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>With sound, if you want it: your own top tracks play under the cards.</li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span><strong>New:</strong> ask your AI assistant for your year, and your top songs play <a href="#ask-your-assistant">right in the chat</a>, credited to their artists.</span></li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>A favourite track, rebuilt stem by stem.</li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>The fair share of your year: how directly you backed the artists you love.</li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Share images for stories, feeds and posts. Numbers only, so they're safe to post.</li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Artists get their own recap: listeners reached, first listeners, remixes.</li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Captions, keyboard controls, and no auto-advance if you prefer reduced motion.</li>
+            </ul>
+          </div>
+          <div aria-hidden="true">
+            <div class="formats">
+              <div class="fmt story9">Story<span>9:16</span></div>
+              <div class="fmt square">Square<span>1:1</span></div>
+              <div class="fmt wide">Wide<span>Posts</span></div>
+            </div>
+            <div class="stems-demo">
+              <div class="stem-row">Vocals<div></div></div>
+              <div class="stem-row">Drums<div></div></div>
+              <div class="stem-row">Bass<div></div></div>
+              <div class="stem-row">Other<div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Spotlight: ask your assistant -->
+    <section class="block" id="ask-your-assistant" aria-labelledby="ask-title">
+      <div class="container">
+        <div class="spotlight usecase">
+          <div>
+            <span class="badge now">Available now</span>
+            <h2 id="ask-title">Ask your AI assistant. Resonate plays right in the chat.</h2>
+            <p class="lead">Connect Resonate to your assistant and ask for music in your own words. A real Resonate player appears in the conversation. Press play and listen there, with no other app open.</p>
+            <ul class="ticks">
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Your year in music, played in the chat: your top songs, each credited to its artist.</li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Play, pause, skip and follow an album's tracks, inside the chat.</li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Save what you love and support the artist from the same card.</li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Your playlists, and DJ sessions from a mood or genre: "an hour of world music".</li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Prefer the app? Play it on this device, or on any Resonate player you have open.</li>
+            </ul>
+          </div>
+
+          <div class="chat" aria-hidden="true">
+            <div class="mock-bar"><i></i><i></i><i></i>&nbsp;Your assistant</div>
+            <div class="bubble">Play my year in music on Resonate.</div>
+            <div class="bubble ai">Here are your top songs of the year, by the artists you played most.</div>
+            <div class="iplayer">
+              <div class="iplayer-head">
+                <div class="cover"></div>
+                <div class="lines"><i></i><i></i></div>
+                <img src="../assets/brand/resonate-mark-on-dark.svg" alt="" width="20" height="20">
+              </div>
+              <div class="progress"><span></span></div>
+              <div class="controls">
+                <svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5L9 12l11 7z"/></svg>
+                <div class="play-dot"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></div>
+                <svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5l11 7-11 7z"/></svg>
+              </div>
+              <ol class="tracks"><li class="on"><i></i></li><li><i></i></li><li><i></i></li></ol>
+              <div class="chips"><span class="chip main">Save</span><span class="chip">Support this artist</span><span class="chip">More ways to listen</span></div>
+            </div>
+          </div>
+
+          <ul class="promises">
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Free for listeners. You sign in on Resonate's own consent screen.</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Nothing plays until you press play yourself.</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>It can never buy, pay or move money for you.</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Real releases from real artists, who keep at least 85%.</li>
+          </ul>
+          <p class="hosts">The player shows in Claude today. Search, playlists and playing on your Resonate also work from other assistants that support MCP, like ChatGPT, Codex, Cursor, VS Code and Gemini CLI. Manage them in Settings, Connected assistants.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Listen -->
+    <section class="block" id="listen" aria-labelledby="listen-title">
+      <div class="container">
+        <div class="block-head">
+          <div class="block-icon"><svg class="i" aria-hidden="true"><use href="#i-dj"/></svg></div>
+          <div><h2 id="listen-title">An AI DJ you can talk to</h2><p>It plays real releases from real artists, and shows you why it picked each one.</p></div>
+        </div>
+        <div class="grid">
+          <article class="card"><div class="card-top"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg></span><span class="badge now">Available now</span></div><h3>Ask the DJ</h3><p>Type or say what you want: start a session, steer it ("calmer", "no vocals"), save it as a playlist, or ask about a track.</p></article>
+          
+          <article class="card"><div class="card-top"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-voice"/></svg></span><span class="badge now">Available now</span></div><h3>Artists inside the DJ</h3><p>Hear an artist introduce their track in their own recorded voice, and read the notes they wrote. Never a synthetic voice.</p></article>
+          <article class="card"><div class="card-top"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg></span><span class="badge now">Available now</span></div><h3>Fair picks, in the open</h3><p>The rules the DJ follows are on its page: no paid ranking, no generated filler, your skips and saves count.</p></article>
+          <article class="card"><div class="card-top"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg></span><span class="badge now">Available now</span></div><h3>About this track</h3><p>Credits and facts with their source, and "not known yet" when we don't know.</p></article>
+          <article class="card"><div class="card-top"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg></span><span class="badge now">Available now</span></div><h3>Catalog and playlists</h3><p>Browse everything published on Resonate, right from Home. Share your playlists with a public link.</p></article>
+          <article class="card"><div class="card-top"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg></span><span class="badge now">Available now</span></div><h3>Your listening</h3><p>Stats for the week, month and year, plus "Jump back in" to pick up where you left off.</p></article>
+          <article class="card"><div class="card-top"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-radar"/></svg></span><span class="badge now">Available now</span></div><h3>Sonic Radar</h3><p>Look back at the tracks that resonated with you, and the new artists you found.</p></article>
+          <article class="card"><div class="card-top"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg></span><span class="badge now">Available now</span></div><h3>Your own files too</h3><p>Add a folder of your music and play it next to the catalog.</p></article>
+          <article class="card"><div class="card-top"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span><span class="badge now">Available now</span></div><h3>Install it on your phone</h3><p>Add Resonate to your home screen, with lock-screen controls and an offline page.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Artists -->
+    <section class="block" id="artists" aria-labelledby="artists-title">
+      <div class="container">
+        <div class="block-head">
+          <div class="block-icon"><svg class="i" aria-hidden="true"><use href="#i-hand"/></svg></div>
+          <div><h2 id="artists-title">Built for artists</h2><p>Your music, your credit, your say.</p></div>
+        </div>
+        <div class="fair">
+          <div class="fair-stat"><b>85%+</b><span>of every sale goes to the artist.</span></div>
+          <div class="fair-stat"><b>No recoup</b><span>No minimum threshold before you get paid.</span></div>
+          <div class="fair-stat"><b>Your call</b><span>On remixes, on agents, on AI use. "Never" is the default for AI training.</span></div>
+        </div>
+        <div class="grid" style="margin-top:14px">
+          <article class="card"><div class="card-top"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-upload"/></svg></span><span class="badge now">Available now</span></div><h3>Upload and manage releases</h3><p>Publish without a deposit, edit details, replace audio, or withdraw a release at any time.</p></article>
+          <article class="card"><div class="card-top"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-layers"/></svg></span><span class="badge now">Available now</span></div><h3>Official stems</h3><p>Every upload is split into vocals, drums, bass and more, credited to you.</p></article>
+          <article class="card"><div class="card-top"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg></span><span class="badge now">Available now</span></div><h3>Record a track intro</h3><p>Introduce your track in your own voice. The DJ plays it before your song.</p></article>
+          <article class="card"><div class="card-top"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg></span><span class="badge now">Available now</span></div><h3>Analytics</h3><p>Who listens, what they ask the DJ for, and which cities want a show.</p></article>
+          <article class="card"><div class="card-top"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg></span><span class="badge now">Available now</span></div><h3>Choices for agents</h3><p>Decide if assistants can play you in focus sessions, find you for licensing, or use your music with AI.</p></article>
+          <article class="card"><div class="card-top"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg></span><span class="badge now">Available now</span></div><h3>Clear AI labels</h3><p>Releases say whether AI was involved, so listeners always know.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Create -->
+    <section class="block" id="create" aria-labelledby="create-title">
+      <div class="container">
+        <div class="block-head">
+          <div class="block-icon"><svg class="i" aria-hidden="true"><use href="#i-layers"/></svg></div>
+          <div><h2 id="create-title">Stems and remixes, with credit</h2><p>Take a track apart, make it yours, and the source artist is always credited.</p></div>
+        </div>
+        <div class="grid">
+          <article class="card"><div class="card-top"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg></span><span class="badge now">Available now</span></div><h3>Remix studio</h3><p>Mix official stems in the browser and save drafts. Remixes link back to the original.</p></article>
+          <article class="card"><div class="card-top"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span><span class="badge now">Available now</span></div><h3>Artist approval</h3><p>Artists approve AI-assisted remix versions of their work before they go out.</p></article>
+          <article class="card"><div class="card-top"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg></span><span class="badge now">Available now</span></div><h3>Crates for DJs and producers</h3><p>Browse stems by tempo and key, and preview them before you use them.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shows -->
+    <section class="block" id="shows" aria-labelledby="shows-title">
+      <div class="container">
+        <div class="block-head">
+          <div class="block-icon"><svg class="i" aria-hidden="true"><use href="#i-ticket"/></svg></div>
+          <div><h2 id="shows-title">From stem to stage</h2><p>Fans show where they want a concert. Artists see the demand before they book.</p></div>
+        </div>
+        <div class="grid">
+          <article class="card"><div class="card-top"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-ticket"/></svg></span><span class="badge now">Available now</span></div><h3>Show campaigns</h3><p>Artists open a campaign for a city, and fans pledge to bring it there.</p></article>
+          <article class="card"><div class="card-top"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg></span><span class="badge now">Available now</span></div><h3>Demand by city</h3><p>See which cities are asking for you, straight from listening and interest.</p></article>
+          <article class="card is-soon"><div class="card-top"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span><span class="badge soon">Coming</span></div><h3>Real-money pledges</h3><p>Pledges held safely and released only when the show is confirmed.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Assistants -->
+    <section class="block" id="assistants" aria-labelledby="assist-title">
+      <div class="container">
+        <div class="block-head">
+          <div class="block-icon"><svg class="i" aria-hidden="true"><use href="#i-plug"/></svg></div>
+          <div><h2 id="assist-title">Resonate in your AI assistant</h2><p>Everything behind the <a href="#ask-your-assistant">in-chat player</a> above. The rules our agents follow are public, and your taste is shared only if you allow it.</p></div>
+        </div>
+        <div class="grid">
+          <article class="card"><div class="card-top"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span><span class="badge now">Available now</span></div><h3>Sign in from your assistant</h3><p>Connect with one consent screen. See and remove connected assistants in Settings.</p></article>
+          <article class="card"><div class="card-top"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-focus"/></svg></span><span class="badge now">Available now</span></div><h3>Focus sessions</h3><p>Ask your assistant for music to work to. It plays on your own Resonate after you confirm.</p></article>
+          <article class="card"><div class="card-top"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg></span><span class="badge now">Available now</span></div><h3>Find, save, follow</h3><p>Ask about artists, save tracks, follow, and build playlists. Free actions only: assistants can't spend your money.</p></article>
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- AI creation (last, on purpose) -->
+    <section class="block" id="ai-creation" aria-labelledby="ai-title">
+      <div class="container">
+        <div class="block-head">
+          <div class="block-icon"><svg class="i" aria-hidden="true"><use href="#i-wand"/></svg></div>
+          <div><h2 id="ai-title">AI creation, on artists' terms</h2><p>Last on this page on purpose. It's there for artists who want it, and it never replaces their music.</p></div>
+        </div>
+        <div class="grid grid-single">
+          <article class="card"><div class="card-top"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-wand"/></svg></span><span class="badge now">Available now</span></div><h3>AI music generation</h3><p>Artists can sketch new ideas with AI. Every result is labelled as AI-made, and the DJ never fills your sessions with it.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Coming -->
+    <section class="block" id="coming" aria-labelledby="coming-title">
+      <div class="container">
+        <div class="block-head">
+          <div class="block-icon"><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg></div>
+          <div><h2 id="coming-title">Coming next</h2><p>What we're building. We'll say when each one is ready.</p></div>
+        </div>
+        <div class="grid">
+          <article class="card is-soon"><div class="card-top"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-card"/></svg></span><span class="badge soon">Coming</span></div><h3>Real payouts and card checkout</h3><p>Pay by card, and artists paid out with their 85%+ share.</p></article>
+          <article class="card is-soon"><div class="card-top"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-store"/></svg></span><span class="badge soon">Coming</span></div><h3>Buy and license stems</h3><p>License official stems for your own releases, with the terms spelled out.</p></article>
+          <article class="card is-soon"><div class="card-top"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-gem"/></svg></span><span class="badge soon">Coming</span></div><h3>Collectible track moments</h3><p>Collect a favourite line or moment from a track, straight from the artist.</p></article>
+          <article class="card is-soon"><div class="card-top"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-plug"/></svg></span><span class="badge soon">Coming</span></div><h3>One-click install in assistants</h3><p>Resonate listed in assistant directories, ready to add in one step.</p></article>
+          <article class="card is-soon"><div class="card-top"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg></span><span class="badge soon">Coming</span></div><h3>Artist tools in assistants</h3><p>Manage releases and licensing requests from your assistant, with your consent.</p></article>
+          <article class="card is-soon"><div class="card-top"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-desktop"/></svg></span><span class="badge soon">Coming</span></div><h3>Desktop app</h3><p>Resonate as an app on your computer, with your local music library built in.</p></article>
+        </div>
+
+        <div class="closing">
+          <h2>Want in?</h2>
+          <p>Resonate is invitation-only while we finish it. Artists and listeners are welcome to ask.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="mailto:contact@maya-labs.xyz?subject=Resonate%20invite">Request an invite</a>
+            <a class="btn btn-ghost" href="/">About Resonate</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <img src="../assets/brand/resonate-lockup-on-dark.svg" alt="Resonate" width="101" height="26">
+      <span>Fair music, from stem to stage.</span>
+      <span>Contact: <a href="mailto:contact@maya-labs.xyz">contact@maya-labs.xyz</a></span>
+    </div>
+  </footer>
+</body>
+</html>
