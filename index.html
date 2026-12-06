@@ -178,6 +178,111 @@
       gap: 32px;
     }
 
+    /* Menu button and the in-menu CTA only show on narrow screens. */
+    .menu-toggle,
+    .main-nav .nav-cta {
+      display: none;
+    }
+
+    .nav-item,
+    .header-action .btn-cta-placeholder {
+      white-space: nowrap;
+    }
+
+    @media (min-width: 1200px) and (max-width: 1299px) {
+      .main-nav {
+        gap: 24px;
+      }
+    }
+
+    @media (max-width: 1199px) {
+      .header-container {
+        padding: 0 16px;
+        gap: 12px;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        margin-left: auto;
+        padding: 0;
+        background: transparent;
+        color: var(--text-muted);
+        border: 1px solid var(--border-color);
+        cursor: pointer;
+      }
+
+      .menu-toggle:hover,
+      .menu-toggle[aria-expanded="true"] {
+        color: var(--accent-lavender);
+        border-color: var(--accent-violet);
+      }
+
+      .menu-toggle:focus-visible {
+        outline: 2px solid var(--accent-coral);
+        outline-offset: 2px;
+      }
+
+      .menu-toggle .icon-close,
+      .menu-toggle[aria-expanded="true"] .icon-open {
+        display: none;
+      }
+
+      .menu-toggle[aria-expanded="true"] .icon-close {
+        display: block;
+      }
+
+      /* The menu opens as a panel under the header; it scrolls on its own
+         if the screen is too short to show every item. */
+      .main-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 16px 20px;
+        max-height: calc(100vh - 85px);
+        max-height: calc(100dvh - 85px);
+        overflow-y: auto;
+        background: rgba(8, 8, 15, 0.98);
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .main-nav.is-open {
+        display: flex;
+      }
+
+      .main-nav .nav-item {
+        padding: 14px 4px;
+        font-size: 1rem;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .main-nav .nav-item::after {
+        display: none;
+      }
+
+    }
+
+    /* On phones the header keeps only the logo and the menu button; the
+       Launch Platform button moves into the menu. */
+    @media (max-width: 599px) {
+      .header-action {
+        display: none;
+      }
+
+      .main-nav .nav-cta {
+        display: flex;
+        margin-top: 20px;
+      }
+    }
+
     .nav-item {
       font-size: 0.9rem;
       font-weight: 600;
@@ -299,14 +404,14 @@
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 40px;
       align-items: center;
     }
 
     @media (min-width: 992px) {
       .hero-grid {
-        grid-template-columns: 1.2fr 0.8fr;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
       }
     }
 
@@ -316,7 +421,7 @@
     }
 
     .hero-headline {
-      font-size: 3.5rem;
+      font-size: clamp(2.25rem, 11vw, 3.5rem);
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: -0.03em;
@@ -343,7 +448,7 @@
 
     .hero-stats {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
       padding-top: 32px;
       border-top: 1px solid var(--border-color);
@@ -367,6 +472,26 @@
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--text-muted);
+    }
+
+    /* Phones: one stat per row, number beside its label, so nothing is cut. */
+    @media (max-width: 599px) {
+      .hero-stats {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+      }
+
+      .stat-card {
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+      }
+
+      .stat-number {
+        flex: 0 0 4.2em;
+        font-size: 1.5rem;
+        margin-bottom: 0;
+      }
     }
 
     .hero-backdrop-container {
@@ -844,13 +969,19 @@
         <img src="assets/brand/resonate-lockup-on-dark.svg" alt="Resonate" class="brand-lockup" width="148" height="38">
       </a>
       
-      <nav class="main-nav">
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Menu">
+        <svg class="icon-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Main">
         <a href="features/" class="nav-item">Features</a>
         <a href="#platform" class="nav-item">Platform</a>
         <a href="#live-funding" class="nav-item">Live Funding</a>
         <a href="#releases" class="nav-item">Releases</a>
         <a href="#values" class="nav-item">Values</a>
         <a href="#contact" class="nav-item">Contact</a>
+        <a href="https://staging.resonate.pydes.xyz/" target="_blank" class="btn-cta-placeholder nav-cta">Launch Platform</a>
       </nav>
 
       <div class="header-action">
@@ -1200,7 +1331,7 @@
           <a href="mailto:contact@maya-labs.xyz" class="contact-email">contact@maya-labs.xyz</a>
         </div>
         <div style="margin-top: 24px;">
-          <a href="https://staging.resonate.pydes.xyz/" target="_blank" style="font-size: 0.9rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent-lavender); font-weight: 700;">
+          <a href="https://staging.resonate.pydes.xyz/" target="_blank" style="font-size: 0.9rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent-lavender); font-weight: 700; overflow-wrap: anywhere;">
             staging.resonate.pydes.xyz →
           </a>
         </div>
@@ -1225,5 +1356,36 @@
     </footer>
   </section>
 
+  <script>
+    // Phone/tablet menu: open and close with the button, close on Escape,
+    // after choosing a link, or when the screen grows to the desktop layout.
+    (function () {
+      var toggle = document.querySelector('.menu-toggle');
+      var nav = document.getElementById('main-nav');
+      if (!toggle || !nav) return;
+
+      function setOpen(open) {
+        nav.classList.toggle('is-open', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+      }
+
+      toggle.addEventListener('click', function () {
+        setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+      });
+      nav.addEventListener('click', function (event) {
+        if (event.target.closest('a')) setOpen(false);
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+          setOpen(false);
+          toggle.focus();
+        }
+      });
+      window.matchMedia('(min-width: 1200px)').addEventListener('change', function (mq) {
+        if (mq.matches) setOpen(false);
+      });
+    })();
+  </script>
 </body>
 </html>

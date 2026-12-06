@@ -397,6 +397,14 @@
       .fmt.square { width: 92px; height: 92px; }
       .fmt.wide { width: 112px; height: 63px; }
     }
+    @media (max-width: 359px) {
+      .spotlight { grid-template-columns: minmax(0, 1fr); }
+      .formats { gap: 8px; }
+      .fmt { padding: 8px; font-size: 0.64rem; }
+      .fmt.story9 { width: 62px; height: 110px; }
+      .fmt.square { width: 76px; height: 76px; }
+      .fmt.wide { width: 92px; height: 52px; }
+    }
     .stems-demo { margin-top: 18px; display: grid; gap: 6px; }
     .stem-row { display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: 10px; font-size: 0.76rem; color: var(--muted); }
     .stem-row div { height: 10px; border-radius: 6px; }
