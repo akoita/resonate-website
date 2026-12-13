@@ -1,0 +1,122 @@
+/* "Request an invite" dialog. Uses the page's brand variables when present. */
+.invite-dialog {
+  --invite-bg: var(--card, #0f0f1c);
+  --invite-text: var(--text, #fff);
+  --invite-muted: var(--muted, #b0a9d4);
+  --invite-border: var(--border-strong, rgba(124, 92, 255, 0.55));
+  --invite-violet: var(--violet, #7c5cff);
+  --invite-coral: var(--coral, #ff6b4a);
+  width: min(460px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--invite-border);
+  border-radius: 18px;
+  background: var(--invite-bg);
+  color: var(--invite-text);
+  font-family: var(--font, 'Be Vietnam Pro', system-ui, sans-serif);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6), 0 0 40px rgba(124, 92, 255, 0.18);
+  overflow: auto;
+}
+.invite-dialog::backdrop {
+  background: rgba(4, 4, 10, 0.72);
+  backdrop-filter: blur(4px);
+}
+.invite-dialog[open] { animation: invite-in 160ms ease-out; }
+@keyframes invite-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .invite-dialog[open] { animation: none; }
+}
+
+.invite-body { padding: 24px 24px 22px; display: grid; gap: 16px; }
+.invite-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.invite-head h2 { font-size: 1.35rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; }
+.invite-lead { color: var(--invite-muted); font-size: 0.95rem; line-height: 1.5; }
+
+.invite-close {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  margin: -6px -8px 0 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--invite-muted);
+  font: inherit;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.invite-close:hover { background: rgba(124, 92, 255, 0.16); color: var(--invite-text); }
+
+.invite-form { display: grid; gap: 14px; }
+.invite-field { display: grid; gap: 6px; }
+.invite-field label { font-weight: 700; font-size: 0.9rem; }
+.invite-optional { color: var(--invite-muted); font-weight: 400; }
+.invite-field input,
+.invite-field select,
+.invite-field textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid rgba(124, 92, 255, 0.35);
+  border-radius: 10px;
+  background: #0a0a14;
+  color: var(--invite-text);
+  font: inherit;
+  font-size: 1rem;
+}
+.invite-field textarea { min-height: 84px; resize: vertical; }
+.invite-field select { appearance: auto; }
+.invite-field input:focus-visible,
+.invite-field select:focus-visible,
+.invite-field textarea:focus-visible,
+.invite-close:focus-visible,
+.invite-submit:focus-visible {
+  outline: 2px solid var(--invite-violet);
+  outline-offset: 2px;
+}
+.invite-field [aria-invalid="true"] { border-color: var(--invite-coral); }
+.invite-error { color: #ff9b85; font-size: 0.85rem; }
+.invite-error:empty { display: none; }
+.invite-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+.invite-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 4px; }
+.invite-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--invite-violet), #5b36f5);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.invite-submit:hover { background: linear-gradient(135deg, var(--invite-coral), #e04b2a); }
+.invite-submit[disabled] { opacity: 0.6; cursor: progress; }
+.invite-note { color: var(--invite-muted); font-size: 0.8rem; line-height: 1.45; }
+.invite-note a, .invite-status a { color: var(--lavender, #c4b5fd); }
+.invite-status { font-size: 0.9rem; line-height: 1.5; }
+.invite-status:empty { display: none; }
+.invite-status.is-error { color: #ff9b85; }
+
+.invite-done { display: grid; gap: 12px; text-align: center; padding: 8px 0 4px; }
+.invite-done-mark {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: rgba(95, 227, 176, 0.14);
+  color: var(--mint, #5fe3b0);
+  font-size: 1.6rem;
+}
+.invite-done h2 { font-size: 1.3rem; font-weight: 800; }
+.invite-done p { color: var(--invite-muted); line-height: 1.5; }
+.invite-ref { font-family: ui-monospace, monospace; color: var(--invite-text); }
