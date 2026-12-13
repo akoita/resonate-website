@@ -2,9 +2,10 @@
  * "Request an invite" dialog. Any link with [data-invite] opens it; without
  * JavaScript the link's own mailto: href still works.
  *
- * The request goes to the Resonate API's public support endpoint
- * (POST /support/requests, topic "invite"), so it lands in the operators'
- * support queue (/admin/support) and the visitor gets an emailed reference.
+ * The request joins the app's invitation waiting list (POST /waitlist, the
+ * same list as the app's sign-up screen), so operators see it in
+ * /admin/invitations and can send a code in one step. The visitor gets a
+ * confirmation email.
  */
 (function () {
   "use strict";
@@ -15,16 +16,9 @@
   var CONTACT = "contact@maya-labs.xyz";
 
   var ROLES = [
-    ["listener", "Listener"],
-    ["artist", "Artist"],
-    ["producer", "Producer or remixer"],
-    ["label", "Label or manager"],
-    ["partner", "Partner or investor"],
-    ["press", "Press"],
-    ["other", "Something else"],
+    ["listener", "A listener"],
+    ["artist", "An artist"],
   ];
-  var NOTE_MAX = 1000;
-  var NAME_MAX = 120;
 
   function apiBase() {
     var meta = document.querySelector('meta[name="resonate-api"]');
@@ -70,38 +64,34 @@
       placeholder: "you@example.com",
       "aria-describedby": "invite-email-error",
     });
-    var role = el("select", { id: "invite-role", name: "role", required: "", "aria-describedby": "invite-role-error" }, [
-      el("option", { value: "", text: "Choose one" }),
+    var roleFieldset = el("fieldset", { class: "invite-choices" }, [
+      el("legend", { text: "I'm joining as" }),
     ]);
-    ROLES.forEach(function (r) {
-      role.appendChild(el("option", { value: r[0], text: r[1] }));
+    ROLES.forEach(function (r, i) {
+      var input = el("input", { type: "radio", name: "kind", value: r[0], id: "invite-kind-" + r[0] });
+      if (i === 0) input.checked = true;
+      roleFieldset.appendChild(el("label", { for: "invite-kind-" + r[0] }, [input, " " + r[1]]));
     });
-    var name = el("input", { id: "invite-name", name: "name", type: "text", autocomplete: "name", maxlength: String(NAME_MAX) });
-    var note = el("textarea", {
-      id: "invite-note",
-      name: "note",
-      maxlength: String(NOTE_MAX),
-      placeholder: "A link to your music, what you'd like to try…",
-    });
-    // Honeypot: hidden from people, filled by bots; the server then stores nothing.
-    var honeypot = el("div", { class: "invite-hp", "aria-hidden": "true" }, [
-      el("label", { for: "invite-website", text: "Leave this empty" }),
-      el("input", { id: "invite-website", name: "website", type: "text", tabindex: "-1", autocomplete: "off" }),
+    var consent = el("input", { id: "invite-consent", type: "checkbox", required: "", "aria-describedby": "invite-consent-error" });
+    var consentField = el("div", { class: "invite-field" }, [
+      el("label", { class: "invite-consent", for: "invite-consent" }, [
+        consent,
+        el("span", { text: "Write to me at this address about my invitation. I can ask for it to be removed at any time." }),
+      ]),
+      el("p", { class: "invite-error", id: "invite-consent-error", "aria-live": "polite" }),
     ]);
 
     var status = el("p", { class: "invite-status", role: "status", "aria-live": "polite" });
-    var submit = el("button", { class: "invite-submit", type: "submit", text: "Send request" });
+    var submit = el("button", { class: "invite-submit", type: "submit", text: "Join the waiting list" });
 
     var form = el("form", { class: "invite-form", novalidate: "" }, [
       field("invite-email", "Email", false, email, "invite-email-error"),
-      field("invite-role", "I'm joining as", false, role, "invite-role-error"),
-      field("invite-name", "Name or artist name", true, name),
-      field("invite-note", "Anything to add?", true, note),
-      honeypot,
+      el("div", { class: "invite-field" }, [roleFieldset]),
+      consentField,
       status,
       el("div", { class: "invite-actions" }, [submit]),
       el("p", { class: "invite-note" }, [
-        "We only use your address to answer this request. Prefer email? Write to ",
+        "Press, labels or partners: write to ",
         mailtoLink(),
         ".",
       ]),
@@ -110,7 +100,7 @@
     var close = el("button", { class: "invite-close", type: "button", "aria-label": "Close", text: "×" });
     var formView = el("div", { class: "invite-body" }, [
       el("div", { class: "invite-head" }, [el("h2", { id: "invite-title", text: "Request an invite" }), close]),
-      el("p", { class: "invite-lead", id: "invite-lead", text: "Resonate is invitation-only while we finish it. Tell us who you are and we'll email you." }),
+      el("p", { class: "invite-lead", id: "invite-lead", text: "Resonate is invitation-only while we finish it. Join the waiting list and we'll email you your invitation." }),
       form,
     ]);
 
@@ -137,8 +127,8 @@
     email.addEventListener("input", function () {
       setError(email, "invite-email-error", "");
     });
-    role.addEventListener("change", function () {
-      setError(role, "invite-role-error", "");
+    consent.addEventListener("change", function () {
+      setError(consent, "invite-consent-error", "");
     });
 
     function validate() {
@@ -148,23 +138,12 @@
         : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue)
           ? ""
           : "Enter an email address like name@example.com.";
-      var roleError = role.value ? "" : "Choose what fits you best.";
+      var consentError = consent.checked ? "" : "Tick this box so we can email you your invitation.";
       setError(email, "invite-email-error", emailError);
-      setError(role, "invite-role-error", roleError);
+      setError(consent, "invite-consent-error", consentError);
       if (emailError) email.focus();
-      else if (roleError) role.focus();
-      return !emailError && !roleError;
-    }
-
-    function message() {
-      var roleLabel = role.options[role.selectedIndex].text;
-      var lines = ["Joining as: " + roleLabel];
-      var nameValue = name.value.trim();
-      if (nameValue) lines.push("Name: " + nameValue);
-      var noteValue = note.value.trim();
-      if (noteValue) lines.push("", noteValue);
-      lines.push("", "Sent from: " + window.location.origin + window.location.pathname);
-      return lines.join("\n");
+      else if (consentError) consent.focus();
+      return !emailError && !consentError;
     }
 
     function showError(text) {
@@ -176,18 +155,16 @@
     }
 
     function showDone(receipt) {
-      var ref = String(receipt.id || "").slice(0, 8).toUpperCase();
       var done = el("div", { class: "invite-body" }, [
         el("div", { class: "invite-done" }, [
           el("div", { class: "invite-done-mark", "aria-hidden": "true", text: "✓" }),
-          el("h2", { id: "invite-title", tabindex: "-1", text: "Request sent" }),
+          el("h2", { id: "invite-title", tabindex: "-1", text: "You're on the list" }),
           el("p", {
-            text: receipt.receiptSent
-              ? "Thanks! We emailed you a confirmation. We answer every request by email, usually within a few days."
-              : "Thanks! We answer every request by email, usually within a few days.",
+            text: receipt.confirmationEmail
+              ? "Thanks! We emailed you a confirmation. Your invitation code will come to the same address. No email in a few minutes? Check your spam folder."
+              : "Thanks! Your invitation code will come to this address.",
           }),
-          ref ? el("p", {}, ["Reference: ", el("span", { class: "invite-ref", text: ref })]) : null,
-        ].filter(Boolean)),
+        ]),
         el("div", { class: "invite-actions", style: "justify-content:center" }, [
           (function () {
             var btn = el("button", { class: "invite-submit", type: "button", text: "Close" });
@@ -209,13 +186,12 @@
       status.textContent = "";
       if (!validate()) return;
 
-      var body = { topic: "invite", message: message(), email: email.value.trim() };
-      var hp = document.getElementById("invite-website").value;
-      if (hp) body.website = hp;
+      var checked = form.querySelector('input[name="kind"]:checked');
+      var body = { email: email.value.trim(), kind: checked ? checked.value : "listener", consent: true };
 
       submit.disabled = true;
-      submit.textContent = "Sending…";
-      fetch(apiBase() + "/support/requests", {
+      submit.textContent = "Joining…";
+      fetch(apiBase() + "/waitlist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
@@ -230,7 +206,7 @@
               if (response.ok) return showDone(data);
               var serverText = data && typeof data.message === "string" ? data.message : "";
               if (response.status === 429) {
-                showError(serverText || "You have sent several requests already. We'll answer them soon.");
+                showError("Too many tries in a short time. Wait a minute and try again.");
               } else if (response.status === 400 && serverText) {
                 showError(serverText);
               } else {
@@ -243,7 +219,7 @@
         })
         .then(function () {
           submit.disabled = false;
-          submit.textContent = "Send request";
+          submit.textContent = "Join the waiting list";
         });
     });
   }

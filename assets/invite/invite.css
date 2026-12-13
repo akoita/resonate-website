@@ -120,3 +120,21 @@
 .invite-done h2 { font-size: 1.3rem; font-weight: 800; }
 .invite-done p { color: var(--invite-muted); line-height: 1.5; }
 .invite-ref { font-family: ui-monospace, monospace; color: var(--invite-text); }
+
+.invite-choices { border: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.invite-choices legend { font-weight: 700; font-size: 0.9rem; margin-bottom: 8px; }
+.invite-choices label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid rgba(124, 92, 255, 0.35);
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.invite-choices label:has(input:checked) { border-color: var(--invite-violet); background: rgba(124, 92, 255, 0.16); }
+.invite-choices input, .invite-consent input { accent-color: var(--invite-violet); width: 18px; height: 18px; }
+.invite-consent { display: flex !important; align-items: flex-start; gap: 10px; font-weight: 400 !important; color: var(--invite-muted); line-height: 1.45; cursor: pointer; }
+.invite-consent input { flex: none; margin-top: 2px; }
+.invite-consent[aria-invalid="true"], .invite-field input[type="checkbox"][aria-invalid="true"] { outline: 2px solid var(--invite-coral); outline-offset: 2px; }
