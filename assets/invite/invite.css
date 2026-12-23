@@ -1,25 +1,19 @@
-/* "Request an invite" dialog. Uses the page's brand variables when present. */
+/* "Request an invite" dialog. Colours come from assets/theme.css. */
 .invite-dialog {
-  --invite-bg: var(--card, #0f0f1c);
-  --invite-text: var(--text, #fff);
-  --invite-muted: var(--muted, #b0a9d4);
-  --invite-border: var(--border-strong, rgba(124, 92, 255, 0.55));
-  --invite-violet: var(--violet, #7c5cff);
-  --invite-coral: var(--coral, #ff6b4a);
   width: min(460px, calc(100vw - 32px));
   max-height: calc(100dvh - 32px);
   margin: auto;
   padding: 0;
-  border: 1px solid var(--invite-border);
+  border: 1px solid var(--r-outline);
   border-radius: 18px;
-  background: var(--invite-bg);
-  color: var(--invite-text);
+  background: var(--r-surface-low);
+  color: var(--r-on-surface);
   font-family: var(--font, 'Be Vietnam Pro', system-ui, sans-serif);
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6), 0 0 40px rgba(124, 92, 255, 0.18);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
   overflow: auto;
 }
 .invite-dialog::backdrop {
-  background: rgba(4, 4, 10, 0.72);
+  background: rgba(0, 0, 0, 0.7);
   backdrop-filter: blur(4px);
 }
 .invite-dialog[open] { animation: invite-in 160ms ease-out; }
@@ -34,7 +28,7 @@
 .invite-body { padding: 24px 24px 22px; display: grid; gap: 16px; }
 .invite-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .invite-head h2 { font-size: 1.35rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; }
-.invite-lead { color: var(--invite-muted); font-size: 0.95rem; line-height: 1.5; }
+.invite-lead { color: var(--r-on-surface-variant); font-size: 0.95rem; line-height: 1.5; }
 
 .invite-close {
   flex: none;
@@ -44,27 +38,27 @@
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: var(--invite-muted);
+  color: var(--r-on-surface-variant);
   font: inherit;
   font-size: 1.4rem;
   line-height: 1;
   cursor: pointer;
 }
-.invite-close:hover { background: rgba(124, 92, 255, 0.16); color: var(--invite-text); }
+.invite-close:hover { background: var(--r-surface-high); color: var(--r-on-surface); }
 
 .invite-form { display: grid; gap: 14px; }
 .invite-field { display: grid; gap: 6px; }
 .invite-field label { font-weight: 700; font-size: 0.9rem; }
-.invite-optional { color: var(--invite-muted); font-weight: 400; }
+.invite-optional { color: var(--r-on-surface-variant); font-weight: 400; }
 .invite-field input,
 .invite-field select,
 .invite-field textarea {
   width: 100%;
   padding: 11px 12px;
-  border: 1px solid rgba(124, 92, 255, 0.35);
+  border: 1px solid var(--r-outline);
   border-radius: 10px;
-  background: #0a0a14;
-  color: var(--invite-text);
+  background: var(--r-canvas);
+  color: var(--r-on-surface);
   font: inherit;
   font-size: 1rem;
 }
@@ -75,11 +69,11 @@
 .invite-field textarea:focus-visible,
 .invite-close:focus-visible,
 .invite-submit:focus-visible {
-  outline: 2px solid var(--invite-violet);
+  outline: 2px solid var(--r-primary-soft);
   outline-offset: 2px;
 }
-.invite-field [aria-invalid="true"] { border-color: var(--invite-coral); }
-.invite-error { color: #ff9b85; font-size: 0.85rem; }
+.invite-field [aria-invalid="true"] { border-color: var(--r-error); }
+.invite-error { color: var(--r-error); font-size: 0.85rem; }
 .invite-error:empty { display: none; }
 .invite-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 
@@ -90,20 +84,20 @@
   justify-content: center;
   padding: 12px 22px;
   border: 0;
-  border-radius: 999px;
-  background: linear-gradient(135deg, var(--invite-violet), #5b36f5);
-  color: #fff;
+  border-radius: var(--r-radius-md);
+  background: var(--r-primary);
+  color: var(--r-on-primary);
   font: inherit;
   font-weight: 700;
   cursor: pointer;
 }
-.invite-submit:hover { background: linear-gradient(135deg, var(--invite-coral), #e04b2a); }
+.invite-submit:hover { background: var(--r-primary-hover); }
 .invite-submit[disabled] { opacity: 0.6; cursor: progress; }
-.invite-note { color: var(--invite-muted); font-size: 0.8rem; line-height: 1.45; }
-.invite-note a, .invite-status a { color: var(--lavender, #c4b5fd); }
+.invite-note { color: var(--r-on-surface-variant); font-size: 0.8rem; line-height: 1.45; }
+.invite-note a, .invite-status a { color: var(--r-primary-soft); }
 .invite-status { font-size: 0.9rem; line-height: 1.5; }
 .invite-status:empty { display: none; }
-.invite-status.is-error { color: #ff9b85; }
+.invite-status.is-error { color: var(--r-error); }
 
 .invite-done { display: grid; gap: 12px; text-align: center; padding: 8px 0 4px; }
 .invite-done-mark {
@@ -113,13 +107,13 @@
   border-radius: 999px;
   display: grid;
   place-items: center;
-  background: rgba(95, 227, 176, 0.14);
-  color: var(--mint, #5fe3b0);
+  background: color-mix(in srgb, var(--r-success) 14%, transparent);
+  color: var(--r-success);
   font-size: 1.6rem;
 }
 .invite-done h2 { font-size: 1.3rem; font-weight: 800; }
-.invite-done p { color: var(--invite-muted); line-height: 1.5; }
-.invite-ref { font-family: ui-monospace, monospace; color: var(--invite-text); }
+.invite-done p { color: var(--r-on-surface-variant); line-height: 1.5; }
+.invite-ref { font-family: ui-monospace, monospace; color: var(--r-on-surface); }
 
 .invite-choices { border: 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .invite-choices legend { font-weight: 700; font-size: 0.9rem; margin-bottom: 8px; }
@@ -128,13 +122,13 @@
   align-items: center;
   gap: 8px;
   padding: 10px 14px;
-  border: 1px solid rgba(124, 92, 255, 0.35);
+  border: 1px solid var(--r-outline);
   border-radius: 999px;
   cursor: pointer;
   font-weight: 600;
 }
-.invite-choices label:has(input:checked) { border-color: var(--invite-violet); background: rgba(124, 92, 255, 0.16); }
-.invite-choices input, .invite-consent input { accent-color: var(--invite-violet); width: 18px; height: 18px; }
-.invite-consent { display: flex !important; align-items: flex-start; gap: 10px; font-weight: 400 !important; color: var(--invite-muted); line-height: 1.45; cursor: pointer; }
+.invite-choices label:has(input:checked) { border-color: var(--r-primary-soft); background: var(--r-selected); }
+.invite-choices input, .invite-consent input { accent-color: var(--r-primary); width: 18px; height: 18px; }
+.invite-consent { display: flex !important; align-items: flex-start; gap: 10px; font-weight: 400 !important; color: var(--r-on-surface-variant); line-height: 1.45; cursor: pointer; }
 .invite-consent input { flex: none; margin-top: 2px; }
-.invite-consent[aria-invalid="true"], .invite-field input[type="checkbox"][aria-invalid="true"] { outline: 2px solid var(--invite-coral); outline-offset: 2px; }
+.invite-consent[aria-invalid="true"], .invite-field input[type="checkbox"][aria-invalid="true"] { outline: 2px solid var(--r-error); outline-offset: 2px; }
