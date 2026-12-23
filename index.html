@@ -9,7 +9,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/brand/resonate-app-icon.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/brand/icon-192.png">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
-  <meta name="theme-color" content="#08080F">
+  <meta name="theme-color" content="#171717">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Resonate">
   <meta property="og:locale" content="en_US">
@@ -25,7 +25,7 @@
   <meta name="twitter:description" content="An AI DJ built from real releases, licensed stems, credited remixes and fan-funded live shows. Artists keep at least 85%. Fair music, from stem to stage.">
   <meta name="twitter:image" content="https://resonate.pydes.xyz/assets/brand/og-default.png">
   <title>Resonate: artist-first music platform, from stem to stage</title>
-  <link rel="preload" as="image" href="assets/aKumNc-ueNqdAC_JZX64Fs.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/app/home.webp" fetchpriority="high">
   <script type="application/ld+json">
 [
   {
@@ -58,20 +58,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/theme.css">
   <style>
     :root {
-      --bg-dark: #08080f;
-      --bg-card: #0f0f1c;
-      --bg-card-hover: #16162a;
-      --bg-surface: #121222;
-      --text-main: #ffffff;
-      --text-muted: #a098c7;
-      --text-dim: #6c6494;
-      --accent-violet: #7c5cff;
-      --accent-coral: #ff6b4a;
-      --accent-lavender: #c4b5fd;
-      --border-color: rgba(124, 92, 255, 0.25);
-      --border-glow: rgba(124, 92, 255, 0.5);
       --font-primary: 'Be Vietnam Pro', sans-serif;
     }
 
@@ -84,47 +73,46 @@
     html {
       scroll-behavior: smooth;
       scroll-padding-top: 85px;
-      background-color: var(--bg-dark);
-      color: var(--text-main);
+      background-color: var(--r-canvas);
+      color: var(--r-on-surface);
       font-family: var(--font-primary);
     }
 
     body {
       padding-top: 85px;
-      background-color: var(--bg-dark);
-      color: var(--text-main);
+      background-color: var(--r-canvas);
+      color: var(--r-on-surface);
       font-family: var(--font-primary);
       line-height: 1.6;
-      background-image: 
-        radial-gradient(circle at 50% 0%, rgba(124, 92, 255, 0.15), transparent 70%),
-        linear-gradient(to right, rgba(124, 92, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(124, 92, 255, 0.03) 1px, transparent 1px);
-      background-size: 100% 100%, 40px 40px, 40px 40px;
-      background-attachment: fixed;
     }
 
     /* Typography Utilities */
     h1, h2, h3, h4, h5 {
-      color: var(--text-main);
+      color: var(--r-on-surface);
       font-weight: 800;
       letter-spacing: -0.02em;
       line-height: 1.15;
     }
 
     p {
-      color: var(--text-muted);
+      color: var(--r-on-surface-variant);
       font-size: 1.05rem;
       font-weight: 400;
     }
 
     a {
-      color: var(--accent-lavender);
+      color: var(--r-primary-soft);
       text-decoration: none;
       transition: all 0.3s ease;
     }
 
     a:hover {
-      color: var(--accent-coral);
+      color: var(--r-on-surface);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
     }
 
     /* Fixed Header */
@@ -134,10 +122,10 @@
       left: 0;
       width: 100%;
       height: 85px;
-      background: rgba(8, 8, 15, 0.92);
+      background: color-mix(in srgb, var(--r-canvas) 94%, transparent);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--r-outline-variant);
       z-index: 300;
       display: flex;
       align-items: center;
@@ -210,19 +198,20 @@
         margin-left: auto;
         padding: 0;
         background: transparent;
-        color: var(--text-muted);
-        border: 1px solid var(--border-color);
+        color: var(--r-on-surface-variant);
+        border: 1px solid var(--r-outline-variant);
+        border-radius: var(--r-radius-sm);
         cursor: pointer;
       }
 
       .menu-toggle:hover,
       .menu-toggle[aria-expanded="true"] {
-        color: var(--accent-lavender);
-        border-color: var(--accent-violet);
+        color: var(--r-on-surface);
+        border-color: var(--r-outline);
       }
 
       .menu-toggle:focus-visible {
-        outline: 2px solid var(--accent-coral);
+        outline: 2px solid var(--r-primary-soft);
         outline-offset: 2px;
       }
 
@@ -250,8 +239,8 @@
         max-height: calc(100vh - 85px);
         max-height: calc(100dvh - 85px);
         overflow-y: auto;
-        background: rgba(8, 8, 15, 0.98);
-        border-bottom: 1px solid var(--border-color);
+        background: var(--r-canvas);
+        border-bottom: 1px solid var(--r-outline-variant);
       }
 
       .main-nav.is-open {
@@ -261,7 +250,7 @@
       .main-nav .nav-item {
         padding: 14px 4px;
         font-size: 1rem;
-        border-bottom: 1px solid var(--border-color);
+        border-bottom: 1px solid var(--r-outline-variant);
       }
 
       .main-nav .nav-item::after {
@@ -284,17 +273,15 @@
     }
 
     .nav-item {
-      font-size: 0.9rem;
+      font-size: 0.95rem;
       font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
+      color: var(--r-on-surface-variant);
       position: relative;
       padding: 6px 0;
     }
 
     .nav-item:hover {
-      color: var(--accent-lavender);
+      color: var(--r-on-surface);
     }
 
     .nav-item::after {
@@ -304,7 +291,7 @@
       left: 0;
       width: 0%;
       height: 2px;
-      background: var(--accent-coral);
+      background: var(--r-primary);
       transition: width 0.3s ease;
     }
 
@@ -318,21 +305,28 @@
       align-items: center;
       justify-content: center;
       padding: 12px 24px;
-      background: linear-gradient(135deg, var(--accent-violet), #5b36f5);
-      color: #ffffff;
+      background: var(--r-primary);
+      color: var(--r-on-primary);
       font-weight: 700;
-      font-size: 0.9rem;
-      letter-spacing: 0.05em;
-      border: 1px solid var(--accent-lavender);
-      box-shadow: 0 0 15px rgba(124, 92, 255, 0.4);
-      transition: all 0.3s ease;
+      font-size: 0.95rem;
+      border-radius: var(--r-radius-md);
+      transition: background 0.2s ease;
     }
 
     .btn-cta-placeholder:hover {
-      background: linear-gradient(135deg, var(--accent-coral), #e04b2a);
-      color: #ffffff;
-      box-shadow: 0 0 25px rgba(255, 107, 74, 0.6);
-      transform: translateY(-2px);
+      background: var(--r-primary-hover);
+      color: var(--r-on-primary);
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--r-primary-soft);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .btn-cta-placeholder:focus-visible,
+    .btn-release-link:focus-visible {
+      border-radius: var(--r-radius-md);
     }
 
     /* Container */
@@ -345,18 +339,12 @@
 
     /* Section Header Styles */
     .section-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      background: rgba(124, 92, 255, 0.12);
-      border: 1px solid var(--border-color);
-      color: var(--accent-lavender);
+      color: var(--r-on-surface-muted);
       font-size: 0.8rem;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
 
     .section-title {
@@ -367,33 +355,8 @@
     .section-subtitle {
       max-width: 680px;
       font-size: 1.1rem;
-      color: var(--text-muted);
+      color: var(--r-on-surface-variant);
       margin-bottom: 48px;
-    }
-
-    /* Animated Frequency Equalizer Component */
-    .eq-container {
-      display: inline-flex;
-      align-items: flex-end;
-      gap: 3px;
-      height: 16px;
-    }
-
-    .eq-bar {
-      width: 3px;
-      background: var(--accent-violet);
-      animation: eqPulse 1.2s ease-in-out infinite alternate;
-    }
-
-    .eq-bar:nth-child(1) { height: 40%; animation-delay: 0.1s; }
-    .eq-bar:nth-child(2) { height: 90%; animation-delay: 0.3s; background: var(--accent-coral); }
-    .eq-bar:nth-child(3) { height: 60%; animation-delay: 0.2s; }
-    .eq-bar:nth-child(4) { height: 100%; animation-delay: 0.4s; background: var(--accent-lavender); }
-    .eq-bar:nth-child(5) { height: 50%; animation-delay: 0.25s; }
-
-    @keyframes eqPulse {
-      0% { height: 20%; }
-      100% { height: 100%; }
     }
 
     /* Hero Section */
@@ -421,20 +384,17 @@
     }
 
     .hero-headline {
-      font-size: clamp(2.25rem, 11vw, 3.5rem);
-      font-weight: 900;
-      text-transform: uppercase;
+      font-size: clamp(2.25rem, 9vw, 3.75rem);
+      font-weight: 800;
       letter-spacing: -0.03em;
+      line-height: 1.08;
       margin-bottom: 24px;
-      background: linear-gradient(135deg, #ffffff 30%, var(--accent-lavender) 70%, var(--accent-coral) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
     }
 
     .hero-description {
       font-size: 1.2rem;
       line-height: 1.7;
-      color: var(--text-muted);
+      color: var(--r-on-surface-variant);
       margin-bottom: 36px;
     }
 
@@ -451,27 +411,26 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
       padding-top: 32px;
-      border-top: 1px solid var(--border-color);
+      border-top: 1px solid var(--r-outline-variant);
     }
 
     .stat-card {
-      background: rgba(15, 15, 28, 0.6);
-      border: 1px solid var(--border-color);
+      background: var(--r-surface-low);
+      border: 1px solid var(--r-outline-variant);
+      border-radius: var(--r-radius-md);
       padding: 16px;
     }
 
     .stat-number {
       font-size: 1.8rem;
-      font-weight: 900;
-      color: var(--accent-coral);
+      font-weight: 800;
+      color: var(--r-on-surface);
       margin-bottom: 4px;
     }
 
     .stat-label {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
+      font-size: 0.9rem;
+      color: var(--r-on-surface-variant);
     }
 
     /* Phones: one stat per row, number beside its label, so nothing is cut. */
@@ -494,49 +453,26 @@
       }
     }
 
-    .hero-backdrop-container {
-      position: relative;
-      border: 1px solid var(--border-color);
-      box-shadow: 0 0 40px rgba(124, 92, 255, 0.15);
-      background: var(--bg-card);
-      padding: 12px;
-    }
-
-    .hero-bg-media {
+    /* Pictures of the app itself */
+    .app-shot {
+      display: block;
       width: 100%;
-      height: 440px;
-      position: relative;
-      background-size: cover;
-      background-position: center;
+      height: auto;
+      border: 1px solid var(--r-outline-variant);
+      border-radius: var(--r-radius-lg);
     }
 
-    .hero-overlay-card {
-      position: relative;
-      z-index: 5;
-      background: rgba(8, 8, 15, 0.85);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border-color);
-      padding: 24px;
-      margin-top: -60px;
-      margin-left: 20px;
-      margin-right: 20px;
-    }
-
-    .hero-overlay-title {
-      font-size: 1.1rem;
-      color: var(--accent-lavender);
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    .shot-note {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--r-on-surface-muted);
     }
 
     /* Section 2: Platform & Products */
     .platform-section {
       padding: 100px 0;
-      background: linear-gradient(180deg, var(--bg-dark) 0%, rgba(15, 15, 28, 0.7) 50%, var(--bg-dark) 100%);
-      border-top: 1px solid var(--border-color);
-      border-bottom: 1px solid var(--border-color);
+      border-top: 1px solid var(--r-outline-variant);
+      border-bottom: 1px solid var(--r-outline-variant);
     }
 
     .products-grid {
@@ -558,21 +494,20 @@
     }
 
     .product-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
+      background: var(--r-surface-low);
+      border: 1px solid var(--r-outline-variant);
       padding: 32px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       transition: all 0.3s ease;
       position: relative;
+      border-radius: var(--r-radius-lg);
     }
 
     .product-card:hover {
-      background: var(--bg-card-hover);
-      border-color: var(--accent-violet);
-      transform: translateY(-4px);
-      box-shadow: 0 10px 30px rgba(124, 92, 255, 0.2);
+      background: var(--r-surface-mid);
+      border-color: var(--r-outline);
     }
 
     .product-card.featured {
@@ -595,7 +530,7 @@
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--accent-coral);
+      color: var(--r-on-surface-muted);
       margin-bottom: 12px;
     }
 
@@ -605,16 +540,24 @@
     }
 
     .product-desc {
-      color: var(--text-muted);
+      color: var(--r-on-surface-variant);
       font-size: 0.95rem;
       line-height: 1.6;
       margin-bottom: 24px;
     }
 
+    .product-foot {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--r-on-surface-muted);
+    }
+
     .product-img-frame {
       width: 100%;
-      border: 1px solid var(--border-color);
+      border: 1px solid var(--r-outline-variant);
       margin-bottom: 20px;
+      border-radius: var(--r-radius-md);
+      overflow: hidden;
     }
 
     .product-img-frame img {
@@ -631,14 +574,15 @@
     }
 
     .funding-banner {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      padding: 48px;
+      background: var(--r-surface-low);
+      border: 1px solid var(--r-outline-variant);
+      padding: clamp(24px, 5vw, 48px);
       display: grid;
       grid-template-columns: 1fr;
       gap: 40px;
       align-items: center;
       margin-bottom: 48px;
+      border-radius: var(--r-radius-lg);
     }
 
     @media (min-width: 992px) {
@@ -661,14 +605,15 @@
     }
 
     .feature-box {
-      background: rgba(8, 8, 15, 0.7);
-      border: 1px solid var(--border-color);
+      background: var(--r-surface-low);
+      border: 1px solid var(--r-outline-variant);
       padding: 24px;
+      border-radius: var(--r-radius-md);
     }
 
     .feature-box h4 {
       font-size: 1.1rem;
-      color: var(--accent-lavender);
+      color: var(--r-on-surface);
       margin-bottom: 8px;
 
     }
@@ -680,8 +625,10 @@
     }
 
     .stage-img-frame {
-      border: 1px solid var(--border-color);
-      background: var(--bg-card);
+      border: 1px solid var(--r-outline-variant);
+      background: var(--r-surface-low);
+      border-radius: var(--r-radius-md);
+      overflow: hidden;
     }
 
     .stage-img-frame img {
@@ -694,8 +641,8 @@
     /* Section 4: Featured Releases & Catalog */
     .releases-section {
       padding: 100px 0;
-      background: var(--bg-dark);
-      border-top: 1px solid var(--border-color);
+      background: var(--r-canvas);
+      border-top: 1px solid var(--r-outline-variant);
     }
 
     .releases-grid {
@@ -712,24 +659,26 @@
     }
 
     .release-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
+      background: var(--r-surface-low);
+      border: 1px solid var(--r-outline-variant);
       padding: 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       transition: all 0.3s ease;
+      border-radius: var(--r-radius-lg);
     }
 
     .release-card:hover {
-      border-color: var(--accent-violet);
-      box-shadow: 0 8px 24px rgba(124, 92, 255, 0.2);
+      border-color: var(--r-outline);
     }
 
     .release-cover-frame {
-      border: 1px solid var(--border-color);
+      border: 1px solid var(--r-outline-variant);
       margin-bottom: 20px;
       background: #000;
+      border-radius: var(--r-radius-md);
+      overflow: hidden;
     }
 
     .release-cover-frame img {
@@ -745,7 +694,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      color: var(--accent-coral);
+      color: var(--r-on-surface-muted);
       margin-bottom: 6px;
     }
 
@@ -756,7 +705,7 @@
 
     .release-desc {
       font-size: 0.9rem;
-      color: var(--text-muted);
+      color: var(--r-on-surface-variant);
       margin-bottom: 20px;
     }
 
@@ -765,27 +714,24 @@
       align-items: center;
       justify-content: center;
       padding: 12px 20px;
-      background: transparent;
-      border: 1px solid var(--accent-violet);
-      color: var(--accent-lavender);
+      border: 1px solid var(--r-outline);
+      border-radius: var(--r-radius-md);
+      color: var(--r-on-surface);
       font-weight: 700;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      transition: all 0.3s ease;
+      font-size: 0.95rem;
+      transition: background 0.2s ease, border-color 0.2s ease;
       width: 100%;
       text-align: center;
     }
 
     .btn-release-link:hover {
-      background: var(--accent-violet);
-      color: #ffffff;
-      box-shadow: 0 0 15px rgba(124, 92, 255, 0.4);
+      background: var(--r-surface-high);
+      color: var(--r-on-surface);
     }
 
     /* Proof Catalog Showcase Grid */
     .cultural-proof-block {
-      border-top: 1px dashed var(--border-color);
+      border-top: 1px solid var(--r-outline-variant);
       padding-top: 48px;
       margin-top: 48px;
     }
@@ -809,14 +755,15 @@
     }
 
     .proof-item {
-      border: 1px solid var(--border-color);
-      background: var(--bg-card);
-      transition: transform 0.3s ease;
+      border: 1px solid var(--r-outline-variant);
+      background: var(--r-surface-low);
+      transition: border-color 0.2s ease;
+      border-radius: var(--r-radius-md);
+      overflow: hidden;
     }
 
     .proof-item:hover {
-      transform: scale(1.05);
-      border-color: var(--accent-coral);
+      border-color: var(--r-outline);
     }
 
     .proof-item img {
@@ -830,8 +777,7 @@
     /* Section 5: Core Values */
     .values-section {
       padding: 100px 0;
-      background: linear-gradient(180deg, var(--bg-dark) 0%, rgba(18, 18, 34, 0.8) 100%);
-      border-top: 1px solid var(--border-color);
+      border-top: 1px solid var(--r-outline-variant);
     }
 
     .values-grid {
@@ -854,82 +800,69 @@
     }
 
     .value-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
+      background: var(--r-surface-low);
+      border: 1px solid var(--r-outline-variant);
       padding: 32px 24px;
       position: relative;
-    }
-
-    .value-number {
-      font-size: 2.5rem;
-      font-weight: 900;
-      color: rgba(124, 92, 255, 0.3);
-      position: absolute;
-      top: 16px;
-      right: 20px;
+      border-radius: var(--r-radius-lg);
     }
 
     .value-title {
       font-size: 1.3rem;
-      color: var(--accent-lavender);
+      color: var(--r-on-surface);
       margin-bottom: 12px;
     }
 
-    .remix-banner-container {
-      border: 1px solid var(--border-color);
-      background: var(--bg-card);
-      padding: 12px;
-    }
-
-    .banner-bg-media {
-      width: 100%;
-      height: 280px;
-      display: flex;
+    .remix-banner {
+      display: grid;
+      gap: 32px;
       align-items: center;
-      justify-content: center;
-      position: relative;
+      background: var(--r-surface-low);
+      border: 1px solid var(--r-outline-variant);
+      border-radius: var(--r-radius-lg);
+      padding: clamp(20px, 4vw, 40px);
     }
 
-    .banner-overlay-content {
-      position: relative;
-      z-index: 5;
-      background: rgba(8, 8, 15, 0.88);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border-color);
-      padding: 32px;
-      max-width: 600px;
-      text-align: center;
+    @media (min-width: 992px) {
+      .remix-banner {
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      }
+    }
+
+    .remix-banner h3 {
+      font-size: 1.75rem;
+      margin-bottom: 12px;
     }
 
     /* Section 6: Contact & Footer */
     .contact-section {
       padding: 100px 0 60px;
-      background: var(--bg-dark);
-      border-top: 1px solid var(--border-color);
+      background: var(--r-canvas);
+      border-top: 1px solid var(--r-outline-variant);
     }
 
     .contact-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      padding: 48px;
+      background: var(--r-surface-low);
+      border: 1px solid var(--r-outline-variant);
+      padding: clamp(24px, 5vw, 48px);
       text-align: center;
       max-width: 800px;
       margin: 0 auto 80px;
-      box-shadow: 0 0 30px rgba(124, 92, 255, 0.1);
+      border-radius: var(--r-radius-lg);
     }
 
     .contact-email {
-      font-size: 1.5rem;
+      font-size: clamp(1rem, 4.6vw, 1.5rem);
       font-weight: 700;
-      color: var(--accent-coral);
+      color: var(--r-primary-soft);
       margin: 20px 0 8px;
       display: inline-block;
     }
 
     .site-footer {
-      border-top: 1px solid var(--border-color);
+      border-top: 1px solid var(--r-outline-variant);
       padding: 40px 0;
-      background: rgba(4, 4, 8, 0.95);
+      background: var(--r-canvas);
     }
 
     .footer-content {
@@ -956,7 +889,7 @@
 
     .footer-text {
       font-size: 0.85rem;
-      color: var(--text-dim);
+      color: var(--r-on-surface-muted);
     }
   </style>
 </head>
@@ -995,16 +928,7 @@
     <div class="container">
       <div class="hero-grid">
         <div class="hero-content">
-          <div class="section-tag">
-            <span class="eq-container">
-              <span class="eq-bar"></span>
-              <span class="eq-bar"></span>
-              <span class="eq-bar"></span>
-              <span class="eq-bar"></span>
-              <span class="eq-bar"></span>
-            </span>
-            Neo-Club Futurism // Artist-First Frequency
-          </div>
+          <div class="section-tag">Fair music, from stem to stage</div>
           
           <h1 class="hero-headline">Turn fan demand into real concerts.</h1>
           
@@ -1032,19 +956,8 @@
           </div>
         </div>
 
-        <div class="hero-backdrop-wrapper">
-          <div class="hero-backdrop-container">
-            <div class="hero-bg-media" data-alt="Abstract neo-club futurism graphic featuring glowing dark purple and neon coral soundwave frequencies oscillating across a dark subterranean grid texture. Atmospheric purple laser light cuts through subtle fog with high technical detail and deep ambient shadows. High contrast, minimalist cyberpunk aesthetic, no text, signage, or lettering." style="background-image: url('assets/aKumNc-ueNqdAC_JZX64Fs.webp'); background-size: cover; background-position: center;"></div>
-            <div class="hero-overlay-card">
-              <div class="hero-overlay-title">
-                <span>PROTOCOL STATUS</span>
-                <span style="color: var(--accent-coral); font-size: 0.8rem;">● LIVE</span>
-              </div>
-              <p style="font-size: 0.85rem; color: var(--text-muted);">
-                Smart-contract escrow active. Stream, license stems, remix with credit, and fund live tour campaigns directly.
-              </p>
-            </div>
-          </div>
+        <div>
+          <img class="app-shot" src="assets/app/home.webp" alt="Resonate's home page: a Play button beside a wall of album covers, with the catalog below" width="1064" height="994" fetchpriority="high">
         </div>
       </div>
     </div>
@@ -1053,7 +966,7 @@
   <!-- Platform & Products Section -->
   <section id="platform" class="platform-section">
     <div class="container">
-      <div class="section-tag">// PLATFORM SUITE</div>
+      <div class="section-tag">The platform</div>
       <h2 class="section-title">An Artist-First Music Ecosystem</h2>
       <p class="section-subtitle">
         Explore Resonate's suite of tools for creators, fans, and producers, from listening to live shows. Where AI is involved, it works for artists: consent first, credit always, and revenue flowing back to the source.
@@ -1070,8 +983,8 @@
               An AI DJ that builds continuous listening queues from artists' released catalog, tailored to your mood and session intent. Every play is a real track, credited to the artist who made it.
             </p>
           </div>
-          <div style="font-size: 0.8rem; color: var(--accent-lavender); font-weight: 700;">
-            INTENT-BASED QUEUES
+          <div class="product-foot">
+            Follows your mood
           </div>
         </div>
 
@@ -1079,7 +992,7 @@
         <div class="product-card">
           <div>
             <div class="product-img-frame">
-              <img src="assets/8kMgUWGNWuWf_qYkJ45_xN.webp" alt="Audio Stem Licensing visual" data-alt="Close-up abstract view of digital multi-track audio stems visualized as glowing laser lines in electric violet and soft lavender against a dark metallic grid pattern. Atmospheric ambient lighting, sharp focus, modern music technology aesthetic, no text, signage, or lettering." width="1024" height="1024" loading="lazy" decoding="async">
+              <img src="assets/app/stems.webp" alt="A song drawn as its separate parts: voice, drums, bass and everything else" width="1000" height="692" loading="lazy" decoding="async">
             </div>
             <span class="product-badge">Stem Marketplace</span>
             <h3 class="product-name">Audio Stem Licensing</h3>
@@ -1087,8 +1000,8 @@
               A marketplace allowing producers and creators to browse, collect, and license individual audio stems across various usage tiers.
             </p>
           </div>
-          <div style="font-size: 0.8rem; color: var(--accent-lavender); font-weight: 700;">
-            TIERED USAGE LICENSING
+          <div class="product-foot">
+            Licences for each kind of use
           </div>
         </div>
 
@@ -1101,8 +1014,8 @@
               A studio for credited remixes of tracks whose artists opted in: arrange stem layers, shift the vibe, and add AI musicians. AI remixes need the source artist's approval, and the source artist earns 50% of remix revenue by default.
             </p>
           </div>
-          <div style="font-size: 0.8rem; color: var(--accent-lavender); font-weight: 700;">
-            CREDITED REMIXING ENGINE
+          <div class="product-foot">
+            The original artist is always credited
           </div>
         </div>
 
@@ -1110,7 +1023,7 @@
         <div class="product-card">
           <div>
             <div class="product-img-frame">
-              <img src="assets/9IoTmFE6qM5erTcWMrU4qh.webp" alt="Collectible Music Drops visual" data-alt="A glowing holographic music disc floating vertically over a dark subterranean monolithic pedestal, reflecting electric violet and orange ambient light rays. Futuristic archival aesthetic, sleek high contrast detail, no text, signage, or lettering." width="1024" height="1024" loading="lazy" decoding="async">
+              <img src="assets/app/moment.svg" alt="A waveform with one short moment picked out" width="640" height="440" loading="lazy" decoding="async">
             </div>
             <span class="product-badge">Archival Drops</span>
             <h3 class="product-name">Collectible Music Drops</h3>
@@ -1118,23 +1031,23 @@
               A platform for artists to release limited-edition collectible music moments, hooks, and punchlines for fans to own.
             </p>
           </div>
-          <div style="font-size: 0.8rem; color: var(--accent-lavender); font-weight: 700;">
-            LIMITED-EDITION OWNERSHIP
+          <div class="product-foot">
+            Limited editions
           </div>
         </div>
 
         <!-- Product 5: AI Music Generation -->
         <div class="product-card">
           <div>
-            <span class="product-badge">Under Strict Policy</span>
+            <span class="product-badge">Under a strict policy</span>
             <h3 class="product-name">AI Music Generation</h3>
             <p class="product-desc">
               Music made fully or partly with AI follows a strict policy that puts authentic, human-made work first. Every track declares its AI involvement. Fully AI-generated tracks are free to make and share, but they are labeled, kept out of recommendations, trending and the AI DJ, and never sold or paid: generation is a creative tool, not a competitor to artists. No artist's work is used to generate music without their consent.
-              <a href="https://github.com/akoita/resonate/blob/main/docs/features/ai_music_integrity.md" target="_blank" rel="noopener" style="display: inline-block; margin-top: 10px; color: var(--accent-lavender); font-weight: 600;">Read our AI music policy (draft) &rarr;</a>
+              <a href="https://github.com/akoita/resonate/blob/main/docs/features/ai_music_integrity.md" target="_blank" rel="noopener" style="display: inline-block; margin-top: 10px; color: var(--r-primary-soft); font-weight: 600;">Read our AI music policy (draft) &rarr;</a>
             </p>
           </div>
-          <div style="font-size: 0.8rem; color: var(--accent-lavender); font-weight: 700;">
-            HUMAN-MADE FIRST / AI DISCLOSED
+          <div class="product-foot">
+            Human-made first, AI always labelled
           </div>
         </div>
 
@@ -1147,18 +1060,19 @@
     <div class="container">
       <div class="funding-banner">
         <div>
-          <div class="section-tag">// SUBTERRANEAN REVERBERATION</div>
+          <div class="section-tag">Live shows</div>
           <h2 class="section-title">Fan-Funded Live Shows</h2>
           <p class="section-subtitle" style="margin-bottom: 24px;">
             A crowdfunding service enabling fans and artists to launch live concert campaigns backed by smart-contract escrow pledges. Turn pure listener demand into confirmed stage dates.
           </p>
-          <p style="color: var(--accent-coral); font-weight: 700; font-size: 0.95rem;">
+          <p style="color: var(--r-on-surface); font-weight: 700; font-size: 0.95rem;">
             Guaranteed Creator Equity: Artists receive at least 85% of total payouts directly through verified escrow release.
           </p>
         </div>
 
-        <div class="stage-img-frame">
-          <img src="assets/8kGLiNVuY1c0VuBMIGJkTY.webp" alt="Smart-contract escrow live concert funding visual" data-alt="Abstract futuristic smart contract network matrix with glowing purple nodes and coral interconnected data streams floating over dark subterranean stone texture. High tech, cryptographic aesthetic, cinematic contrast, no text, signage, or lettering." width="1024" height="1024" loading="lazy" decoding="async">
+        <div>
+          <img class="app-shot" src="assets/app/show.webp" alt="A show page on Resonate: the city, the date, the amount pledged and the ways to back it" width="1084" height="880" loading="lazy" decoding="async">
+          <p class="shot-note">Example show with made-up numbers.</p>
         </div>
       </div>
 
@@ -1195,7 +1109,7 @@
   <!-- Releases & Catalog Section -->
   <section id="releases" class="releases-section">
     <div class="container">
-      <div class="section-tag">// ARCHIVAL CATALOG</div>
+      <div class="section-tag">The catalog</div>
       <h2 class="section-title">Catalog Releases & Stem Downloads</h2>
       <p class="section-subtitle">
         Explore featured original releases and stems available for streaming, collecting, and remixing on Resonate.
@@ -1252,8 +1166,8 @@
 
       <!-- Peer Cultural Proof Grid -->
       <div class="cultural-proof-block">
-        <h3 style="font-size: 1.2rem; margin-bottom: 20px; color: var(--accent-lavender); letter-spacing: 0.05em;">
-          PEER CULTURAL PROOF // ARCHIVAL IMMERSION
+        <h3 style="font-size: 1.35rem; margin-bottom: 20px;">
+          From the catalog
         </h3>
         <div class="proof-grid">
           <div class="proof-item"><img src="assets/80vu6N5WreXbVpP-ZhPk5O.webp" alt="Strange Clouds album cover" width="384" height="384" loading="lazy" decoding="async"></div>
@@ -1271,7 +1185,7 @@
   <!-- Core Values Section -->
   <section id="values" class="values-section">
     <div class="container">
-      <div class="section-tag">// GUIDING PRINCIPLES</div>
+      <div class="section-tag">What we stand for</div>
       <h2 class="section-title">Core Values</h2>
       <p class="section-subtitle">
         Built around transparency, creator independence, direct community backing, and music tech that puts artists first.
@@ -1279,40 +1193,35 @@
 
       <div class="values-grid">
         <div class="value-card">
-          <div class="value-number">01</div>
           <h3 class="value-title">Transparency</h3>
           <p>Verifiable smart-contract escrow funding and automated payout reporting guarantee zero hidden fees or missing royalties.</p>
         </div>
 
         <div class="value-card">
-          <div class="value-number">02</div>
           <h3 class="value-title">Artist Empowerment</h3>
           <p>Ensuring creators retain at least 85% of payouts, granting full authority over stem usage, collectible drops, and live tour dates.</p>
         </div>
 
         <div class="value-card">
-          <div class="value-number">03</div>
           <h3 class="value-title">Innovation</h3>
           <p>Using AI only where it serves artists: intent-based DJ sessions, consented and credited remixes, stem marketplaces, and web-native escrow tools.</p>
         </div>
 
         <div class="value-card">
-          <div class="value-number">04</div>
           <h3 class="value-title">Community</h3>
           <p>Placing fans directly in control of concert demand, enabling direct sponsorship of artists and interactive stem remixing.</p>
         </div>
       </div>
 
       <!-- Banner Graphic for AI Remix Studio -->
-      <div class="remix-banner-container">
-        <div class="banner-bg-media" data-alt="A dark high-tech music studio setup featuring glowing equalizer spectral displays and neon faders bathed in violet and magenta light. Cinematic shallow depth of field, sleek futuristic hardware interface, no text, signage, or lettering." style="background-image: url('assets/b4X-lG9OIv12CVnR9hbOPT.webp'); background-size: cover; background-position: center;">
-          <div class="banner-overlay-content">
-            <h3 style="font-size: 1.5rem; margin-bottom: 12px; color: #ffffff;">ENCRYPTED REMIX STUDIO</h3>
-            <p style="font-size: 0.95rem; color: var(--text-muted);">
-              Rearrange stem layers, alter track vibes, and add AI musicians, with the original artist's consent, credit, and revenue share built in.
-            </p>
-          </div>
+      <div class="remix-banner">
+        <div>
+          <h3>Remix Studio</h3>
+          <p>
+            Rearrange stem layers, alter track vibes, and add AI musicians, with the original artist's consent, credit, and revenue share built in.
+          </p>
         </div>
+        <img class="app-shot" src="assets/app/remix-studio.webp" alt="The Remix Studio: vocals, drums and bass laid out in intro, verse, chorus and outro sections" width="707" height="544" loading="lazy" decoding="async">
       </div>
 
     </div>
@@ -1322,16 +1231,16 @@
   <section id="contact" class="contact-section">
     <div class="container">
       <div class="contact-box">
-        <div class="section-tag">// DIRECT DISPATCH</div>
+        <div class="section-tag">Contact</div>
         <h2 class="section-title" style="font-size: 2rem;">Connect with Resonate</h2>
-        <p style="color: var(--text-muted); max-width: 540px; margin: 0 auto 16px;">
+        <p style="color: var(--r-on-surface-variant); max-width: 540px; margin: 0 auto 16px;">
           For platform inquiries, stem submissions, live show campaign setups, and artist partnerships:
         </p>
         <div>
           <a href="mailto:contact@maya-labs.xyz" class="contact-email">contact@maya-labs.xyz</a>
         </div>
         <div style="margin-top: 24px;">
-          <a href="https://staging.resonate.pydes.xyz/" target="_blank" style="font-size: 0.9rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent-lavender); font-weight: 700; overflow-wrap: anywhere;">
+          <a href="https://staging.resonate.pydes.xyz/" target="_blank" style="font-size: 0.9rem; color: var(--r-primary-soft); font-weight: 700; overflow-wrap: anywhere;">
             staging.resonate.pydes.xyz →
           </a>
         </div>
