@@ -489,6 +489,20 @@
       color: var(--r-on-surface-muted);
     }
 
+    /* Your own music */
+    .own-section {
+      padding: 100px 0;
+      border-top: 1px solid var(--r-outline-variant);
+    }
+    .own-grid { display: grid; gap: 48px; align-items: center; }
+    @media (min-width: 992px) { .own-grid { grid-template-columns: 1fr 1fr; } }
+    .own-section .section-subtitle { margin-bottom: 24px; }
+    .own-list { list-style: none; display: grid; gap: 12px; margin-bottom: 24px; color: var(--r-on-surface-variant); }
+    .own-list li { position: relative; padding-left: 22px; }
+    .own-list li::before { content: ''; position: absolute; left: 2px; top: 0.6em; width: 8px; height: 8px; border-radius: 50%; background: var(--r-primary-soft); }
+    .own-list strong { color: var(--r-on-surface); }
+    .own-art { width: 100%; height: auto; display: block; }
+
     /* Section 2: Platform & Products */
     .platform-section {
       padding: 100px 0;
@@ -982,6 +996,29 @@
         <div>
           <img class="app-shot" src="assets/app/home.webp" alt="Resonate's home page: a Play button beside a wall of album covers, with the catalog below" width="1064" height="994" fetchpriority="high">
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Your own music -->
+  <section id="your-music" class="own-section" aria-labelledby="your-music-title">
+    <div class="container own-grid">
+      <div>
+        <div class="section-tag">Your library</div>
+        <h2 class="section-title" id="your-music-title">Your music, on all your devices</h2>
+        <p class="section-subtitle">
+          Add the songs you already own to your Resonate library, then play them on your phone, tablet and computer, next to everything else you listen to.
+        </p>
+        <ul class="own-list">
+          <li><strong>10 hours free</strong>, about 150 songs.</li>
+          <li><strong>Add from any browser.</strong> MP3, M4A, FLAC, WAV and more.</li>
+          <li><strong>Private.</strong> Only you can hear them.</li>
+          <li><strong>Fair to artists.</strong> When an artist has released one of your songs here, your Library offers their version, so your plays can count for them.</li>
+        </ul>
+        <p class="shot-note">Keep your original files: Resonate stores a copy for listening, not a backup.</p>
+      </div>
+      <div>
+        <img class="own-art" src="assets/app/everywhere.svg" alt="The same list of songs on a laptop and on a phone, with one of them playing" width="720" height="520" loading="lazy" decoding="async">
       </div>
     </div>
   </section>
