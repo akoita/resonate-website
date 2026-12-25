@@ -318,6 +318,26 @@
       color: var(--r-on-primary);
     }
 
+    /* Second choice beside the main button: quiet, so the main one still leads. */
+    .btn-install {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border: 1px solid var(--r-outline);
+      border-radius: var(--r-radius-md);
+      color: var(--r-on-surface);
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: background 0.2s ease;
+    }
+
+    .btn-install:hover {
+      background: var(--r-surface-high);
+      color: var(--r-on-surface);
+    }
+
     a:focus-visible {
       outline: 2px solid var(--r-primary-soft);
       outline-offset: 3px;
@@ -325,6 +345,7 @@
     }
 
     .btn-cta-placeholder:focus-visible,
+    .btn-install:focus-visible,
     .btn-release-link:focus-visible {
       border-radius: var(--r-radius-md);
     }
@@ -914,6 +935,7 @@
         <a href="#releases" class="nav-item">Releases</a>
         <a href="#values" class="nav-item">Values</a>
         <a href="#contact" class="nav-item">Contact</a>
+        <a href="https://staging.resonate.pydes.xyz/download" target="_blank" class="nav-item">Install the app</a>
         <a href="https://staging.resonate.pydes.xyz/" target="_blank" class="btn-cta-placeholder nav-cta">Launch Platform</a>
       </nav>
 
@@ -938,6 +960,7 @@
 
           <div class="hero-actions">
             <a href="https://staging.resonate.pydes.xyz/" target="_blank" class="btn-cta-placeholder">Launch Platform</a>
+            <a href="https://staging.resonate.pydes.xyz/download" target="_blank" class="btn-install"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Install the app</a>
           </div>
 
           <div class="hero-stats">
